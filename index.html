@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yabhit — 浏览器扩展与本地软件</title>
+<meta name="description" content="个人开发的浏览器扩展与本地软件。不需要账号，不收集数据，全部在本地运行。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="yabhit — 浏览器扩展与本地软件">
+<meta property="og:description" content="不需要账号，不收集数据，全部在本地运行。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>yabhit</span>
+    </a>
+    <nav class="nav">
+      <a href="#apps" data-i18n="site.nav.apps">软件</a>
+      <a href="#support" data-i18n="site.nav.support">赞助</a>
+      <a href="#privacy" data-i18n="site.nav.privacy">隐私</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="ghost-btn" id="gh-link" href="https://github.com/yabhit" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.99 7.99 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" class="lang-btn is-on">中</button>
+        <button type="button" data-lang="en" class="lang-btn">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1 data-i18n="site.hero.title">小而完整的工具，长期维护。</h1>
+    <p class="hero-sub" data-i18n="site.hero.sub">浏览器扩展与本地软件。不需要账号，不收集数据，全部在本地运行。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#apps" data-i18n="site.hero.primary">浏览软件</a>
+      <a class="btn btn-secondary" href="#support" data-i18n="site.hero.secondary">支持开发</a>
+    </div>
+  </section>
+
+  <section class="catalog wrap" id="apps">
+    <aside class="rail" id="rail" role="tablist" aria-label="软件列表"></aside>
+    <article class="pane" id="pane" role="tabpanel" aria-live="polite"></article>
+  </section>
+
+  <section class="band wrap" id="support">
+    <div class="band-copy">
+      <h2 data-i18n="site.support.title">这些工具免费，且会一直免费</h2>
+      <p data-i18n="site.support.body">没有功能阉割，没有订阅，也没有计划改成收费。赞助是自愿的赠与，不构成购买，不附带服务承诺或优先支持。</p>
+    </div>
+    <div class="channels" id="channels"></div>
+  </section>
+
+  <section class="band wrap" id="privacy">
+    <div class="band-copy">
+      <h2 data-i18n="site.privacy.title">隐私</h2>
+      <p data-i18n="site.privacy.body">这个站点是纯静态页面，没有统计脚本、没有 Cookie、没有第三方字体或图片请求。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-main">
+      <p class="foot-line">
+        <span id="copyright">© 2026 yabhit</span>
+        <span data-i18n="site.footer.copyright">保留所有权利。</span>
+      </p>
+      <p class="foot-note" data-i18n="site.footer.trademark">Chrome 是 Google LLC 的商标。此处仅用于说明兼容性，不表示任何形式的背书或关联。</p>
+      <p class="foot-note" data-i18n="site.footer.disclaimer">本站软件按「现状」提供，不含任何明示或默示担保。</p>
+    </div>
+    <a class="foot-link" href="https://github.com/yabhit" target="_blank" rel="noopener noreferrer" data-i18n="site.footer.contact">联系</a>
+  </div>
+</footer>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
