@@ -5,9 +5,12 @@
   const esc = (v) =>
     String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const rail = $("#rail");
+  const dock = $("#dock");
   const pane = $("#pane");
-  const channels = $("#channels");
+  const supportLinks = $("#support-links");
+  const supportTip = $("#support-tip");
+
+  const PLATFORM_LABEL = { windows: "Windows", chrome: "Chrome" };
 
   let lang = detectLang();
   let current = slugFromHash() || PRODUCTS[0].slug;
@@ -16,9 +19,7 @@
     const q = new URLSearchParams(location.search).get("lang");
     if (q === "zh" || q === "en") return q;
     let saved = null;
-    try {
-      saved = localStorage.getItem("lang");
-    } catch (e) {}
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
     if (saved === "zh" || saved === "en") return saved;
     const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
     return list.some((l) => /^zh/i.test(l)) ? "zh" : "en";
@@ -38,71 +39,57 @@
     return PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
   }
 
-  const PLATFORM_LABEL = { windows: "Windows", chrome: "Chrome" };
-
-  function cardHTML(p, selected) {
+  function dockCardHTML(p, selected) {
     const d = p[lang] || p.zh;
     return (
-      '<button type="button" class="card" role="tab" data-slug="' + esc(p.slug) + '"' +
+      '<button type="button" class="dock-card" role="tab" data-slug="' + esc(p.slug) + '"' +
       ' id="tab-' + esc(p.slug) + '" aria-controls="pane" aria-selected="' + (selected ? "true" : "false") + '"' +
       ' tabindex="' + (selected ? "0" : "-1") + '">' +
-      '<img class="card-icon" src="' + esc(p.icon) + '" alt="" width="40" height="40" loading="lazy">' +
-      '<span class="card-body">' +
-      '<span class="card-name">' + esc(p.name) + "</span>" +
-      '<span class="card-tag">' + esc(d.tagline) + "</span>" +
+      '<img class="dock-icon" src="' + esc(p.icon) + '" alt="" width="30" height="30">' +
+      '<span class="dock-text">' +
+      '<span class="dock-name">' + esc(p.name) + "</span>" +
+      '<span class="dock-tag">' + esc(t(p.short)) + "</span>" +
+      '<span class="dock-meta">' + esc(PLATFORM_LABEL[p.platform] || p.platform) + "</span>" +
       "</span></button>"
     );
   }
 
-  function renderRail() {
-    const groups = [["app", t(SITE.groups.app)], ["extension", t(SITE.groups.extension)]];
-    rail.innerHTML = groups
-      .map(function (g) {
-        const items = PRODUCTS.filter((p) => p.group === g[0]);
-        if (!items.length) return "";
-        return (
-          '<div class="rail-group" role="presentation">' +
-          '<p class="group-label">' + esc(g[1]) + " · " + items.length + "</p>" +
-          items.map((p) => cardHTML(p, p.slug === current)).join("") +
-          "</div>"
-        );
-      })
-      .join("");
-    rail.setAttribute("aria-label", lang === "zh" ? "软件列表" : "Product list");
+  function renderDock() {
+    dock.innerHTML = PRODUCTS.map((p) => dockCardHTML(p, p.slug === current)).join("");
+    dock.setAttribute("aria-label", lang === "zh" ? "产品切换" : "Product switch");
   }
 
   function actionsHTML(p) {
-    const out = [];
-    const primary = [];
-    const secondary = [];
-
     if (p.status === "store" && p.links.store) {
-      primary.push('<a class="btn btn-primary" href="' + esc(p.links.store) + '" target="_blank" rel="noopener noreferrer">' + esc(t(SITE.actions.store)) + "</a>");
+      return '<a class="btn btn-primary" href="' + esc(p.links.store) + '" target="_blank" rel="noopener noreferrer">' + esc(t(SITE.actions.store)) + "</a>";
     }
     if (p.links.download) {
       const label = t(SITE.actions.download) + (lang === "zh" && p.platform === "windows" ? " Windows 版" : "");
-      primary.push('<a class="btn btn-primary" href="' + esc(p.links.download) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>");
+      return '<a class="btn btn-primary" href="' + esc(p.links.download) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
     }
-    if (p.links.source) secondary.push('<a class="btn btn-secondary" href="' + esc(p.links.source) + '" target="_blank" rel="noopener noreferrer">' + esc(t(SITE.actions.source)) + "</a>");
-
-    if (!primary.length && secondary.length) {
-      return '<a class="btn btn-primary" href="' + esc(p.links.source) + '" target="_blank" rel="noopener noreferrer">' + esc(t(SITE.actions.source)) + "</a>";
-    }
-    return primary.join("") + secondary.join("");
+    return '<span class="btn btn-secondary" aria-disabled="true">' + esc(t(SITE.actions.pending)) + "</span>";
   }
 
   function shotsHTML(p) {
     if (!p.shots || !p.shots.length) {
       return '<div class="shot-empty">' + esc(t(SITE.labels.placeholder)) + "</div>";
     }
-    return p.shots
-      .map(function (src, i) {
-        return (
-          '<figure class="shot"><img src="' + esc(src) + '" alt="' + esc(p.name + " — " + (i + 1)) + '"' +
-          ' loading="' + (i === 0 ? "eager" : "lazy") + '" decoding="async"></figure>'
-        );
-      })
+    const many = p.shots.length > 1;
+    const imgs = p.shots
+      .map((src, i) => '<img class="gallery-img' + (i === 0 ? " is-on" : "") + '" src="' + esc(src) + '" alt="' + esc(p.name + " — " + (i + 1)) + '">')
       .join("");
+    const nav = many
+      ? '<button type="button" class="gallery-nav prev" data-dir="-1" aria-label="' + (lang === "zh" ? "上一张" : "Previous") + '">' +
+        '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        '<button type="button" class="gallery-nav next" data-dir="1" aria-label="' + (lang === "zh" ? "下一张" : "Next") + '">' +
+        '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+      : "";
+    const dots = many
+      ? '<div class="gallery-dots">' +
+        p.shots.map((src, i) => '<button type="button" class="gallery-dot' + (i === 0 ? " is-on" : "") + '" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>').join("") +
+        "</div>"
+      : "";
+    return '<div class="gallery"><div class="gallery-stage">' + imgs + nav + dots + "</div></div>";
   }
 
   function renderPane() {
@@ -110,43 +97,48 @@
     const d = p[lang] || p.zh;
 
     pane.innerHTML =
-      '<div class="pane-head">' +
       '<h2 class="pane-title">' + esc(p.name) + "</h2>" +
       '<div class="pane-meta">' +
       "<span>" + esc(PLATFORM_LABEL[p.platform] || p.platform) + "</span>" +
       '<span class="chip">' + esc(lang === "zh" ? t(SITE.labels.version) + " " + p.version : "v" + p.version) + "</span>" +
       "</div>" +
       '<div class="pane-actions">' + actionsHTML(p) + "</div>" +
-      "</div>" +
       '<p class="intro">' + esc(d.intro) + "</p>" +
+      '<div class="shots">' + shotsHTML(p) + "</div>" +
       '<ul class="features">' +
       d.features
-        .map(function (f) {
-          return '<li><div class="feature-name">' + esc(f[0]) + '</div><p class="feature-desc">' + esc(f[1]) + "</p></li>";
-        })
+        .map((f) => '<li><div class="feature-name">' + esc(f[0]) + '</div><p class="feature-desc">' + esc(f[1]) + "</p></li>")
         .join("") +
       "</ul>" +
-      '<p class="section-label">' + esc(t(SITE.labels.screenshots)) + "</p>" +
-      '<div class="shots">' + shotsHTML(p) + "</div>" +
-      '<div class="privacy-note"><span class="section-label">' + esc(t(SITE.labels.privacy)) + "</span><p>" + esc(d.privacy) + "</p></div>";
+      '<div class="privacy-note"><p class="section-label">' + esc(t(SITE.labels.privacy)) + "</p><p>" + esc(d.privacy) + "</p></div>";
 
     pane.setAttribute("aria-labelledby", "tab-" + p.slug);
   }
 
-  function renderChannels() {
-    channels.innerHTML = SITE.support.channels
-      .map(function (c) {
-        const label = esc(t(c.label));
-        if (!c.href) {
-          return '<span class="channel is-pending" aria-disabled="true">' + label + "</span>";
-        }
-        return '<a class="channel" href="' + esc(c.href) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
-      })
-      .join("");
+  function renderSupport() {
+    supportTip.textContent = t(SITE.support.note);
+    supportLinks.querySelectorAll(".channel, .support-tip").forEach((el) => {
+      if (el.classList.contains("support-tip")) return;
+      el.remove();
+    });
+    SITE.support.channels.forEach((c) => {
+      const label = esc(t(c.label));
+      const el = document.createElement(c.href ? "a" : "span");
+      el.className = "channel" + (c.href ? "" : " is-pending");
+      el.textContent = label;
+      if (c.href) {
+        el.href = c.href;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      } else {
+        el.setAttribute("aria-disabled", "true");
+      }
+      supportLinks.appendChild(el);
+    });
   }
 
   function applyI18n() {
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
       const path = el.getAttribute("data-i18n").split(".").slice(1);
       let v = SITE;
       for (let i = 0; i < path.length; i++) v = v ? v[path[i]] : undefined;
@@ -161,31 +153,34 @@
       desc.setAttribute(
         "content",
         lang === "zh"
-          ? "个人开发的浏览器扩展与本地软件。不要账号，不收集数据，全部本地运行。"
+          ? "个人开发的浏览器扩展与本地软件。不需要账号，不收集数据，全部在本地运行。"
           : "Browser extensions and local-first software, built by one person. No accounts, no telemetry."
       );
     }
 
-    document.querySelectorAll(".lang-btn").forEach(function (b) {
-      b.classList.toggle("is-on", b.dataset.lang === lang);
-      b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
-    $("#copyright").textContent = "© " + SITE.year + " " + SITE.brand;
+    const cr = $("#copyright");
+    if (cr) cr.textContent = "© " + SITE.year + " " + SITE.brand;
   }
 
   function renderAll() {
     applyI18n();
-    renderRail();
+    renderDock();
     renderPane();
-    renderChannels();
+    renderSupport();
   }
 
   function select(slug, opts) {
+    opts = opts || {};
     if (!PRODUCTS.some((p) => p.slug === slug)) return;
     current = slug;
 
-    rail.querySelectorAll(".card").forEach(function (c) {
+    dock.querySelectorAll(".dock-card").forEach((c) => {
       const on = c.dataset.slug === slug;
       c.setAttribute("aria-selected", on ? "true" : "false");
       c.tabIndex = on ? 0 : -1;
@@ -193,38 +188,34 @@
 
     renderPane();
 
-    if (opts && opts.history !== false) {
-      history.replaceState(null, "", "#" + slug);
-    }
-    if (opts && opts.focus) {
+    if (opts.history !== false) history.replaceState(null, "", "#" + slug);
+    if (opts.focus) {
       const el = $("#tab-" + slug);
       if (el) el.focus({ preventScroll: true });
-      if (opts.scroll) pane.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
+    if (opts.scroll) window.scrollTo(0, 0);
   }
 
-  rail.addEventListener("click", function (e) {
-    const card = e.target.closest(".card");
-    if (card) select(card.dataset.slug);
+  dock.addEventListener("click", (e) => {
+    const card = e.target.closest(".dock-card");
+    if (card) select(card.dataset.slug, { scroll: true });
   });
 
-  rail.addEventListener("keydown", function (e) {
-    const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-    if (!(e.key in keys)) return;
+  dock.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
     e.preventDefault();
-    const cards = Array.prototype.slice.call(rail.querySelectorAll(".card"));
+    const cards = Array.prototype.slice.call(dock.querySelectorAll(".dock-card"));
     const idx = cards.findIndex((c) => c.dataset.slug === current);
     if (idx < 0) return;
-    const next = cards[(idx + keys[e.key] + cards.length) % cards.length];
-    select(next.dataset.slug, { focus: true });
+    const next = cards[(idx + step + cards.length) % cards.length];
+    select(next.dataset.slug, { focus: true, scroll: true });
   });
 
-  document.querySelectorAll(".lang-btn").forEach(function (b) {
-    b.addEventListener("click", function () {
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.addEventListener("click", () => {
       lang = b.dataset.lang;
-      try {
-        localStorage.setItem("lang", lang);
-      } catch (e) {}
+      try { localStorage.setItem("lang", lang); } catch (e) {}
       const url = new URL(location.href);
       url.searchParams.set("lang", lang);
       history.replaceState(null, "", url);
@@ -233,7 +224,20 @@
     });
   });
 
-  window.addEventListener("hashchange", function () {
+  pane.addEventListener("click", (e) => {
+    const nav = e.target.closest(".gallery-nav");
+    const dot = e.target.closest(".gallery-dot");
+    if (!nav && !dot) return;
+    const gallery = e.target.closest(".gallery");
+    const imgs = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-img"));
+    const dots = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-dot"));
+    const cur = imgs.findIndex((im) => im.classList.contains("is-on"));
+    const next = nav ? (cur + Number(nav.dataset.dir) + imgs.length) % imgs.length : Number(dot.dataset.i);
+    imgs.forEach((im, i) => im.classList.toggle("is-on", i === next));
+    dots.forEach((d, i) => d.classList.toggle("is-on", i === next));
+  });
+
+  window.addEventListener("hashchange", () => {
     const s = slugFromHash();
     if (s && s !== current) select(s, { history: false });
   });

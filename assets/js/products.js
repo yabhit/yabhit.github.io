@@ -4,11 +4,6 @@ const SITE = {
   brand: "yabhit",
   github: "https://github.com/yabhit",
   year: 2026,
-  nav: {
-    apps: { zh: "软件", en: "Apps" },
-    support: { zh: "赞助", en: "Support" },
-    privacy: { zh: "隐私", en: "Privacy" },
-  },
   hero: {
     title: {
       zh: "小而完整的工具，长期维护。",
@@ -27,35 +22,36 @@ const SITE = {
   },
   actions: {
     download: { zh: "下载", en: "Download" },
-    source: { zh: "源码", en: "Source" },
     store: { zh: "添加到 Chrome", en: "Add to Chrome" },
     pending: { zh: "即将开放", en: "Coming soon" },
   },
   labels: {
     version: { zh: "版本", en: "v" },
-    privacy: { zh: "数据说明", en: "Data" },
+    privacy: { zh: "隐私与数据", en: "Privacy & data" },
     screenshots: { zh: "截图", en: "Screenshots" },
     placeholder: { zh: "截图待补充", en: "Screenshot pending" },
+    distribution: {
+      title: { zh: "分发方式", en: "Distribution" },
+      body: {
+        zh: "目前通过 GitHub Releases 分发。上架 Chrome 商店后，这里的按钮会自动变成「添加到 Chrome」。",
+        en: "Shipped through GitHub Releases for now. Once a product is listed on the Chrome Web Store, its button becomes Add to Chrome.",
+      },
+    },
   },
   support: {
-    title: { zh: "这些工具免费，且会一直免费", en: "Free to use, free to stay" },
+    note: {
+      zh: "这些工具免费且会一直免费。赞助是自愿赠与，不构成购买或服务承诺。",
+      en: "Free to use, free to stay. Support is a voluntary gift, not a purchase or a service promise.",
+    },
+    title: { zh: "这些工具免费，且会一直免费。", en: "Free to use, free to stay" },
     body: {
-      zh: "没有功能阉割，没有订阅，也没有计划改成收费。赞助是自愿的赠与，不构成购买，不附带服务承诺或优先支持。如果你不想花钱，提一个 issue、在商店写一句评价，作用是一样的。",
-      en: "No locked features, no subscription, no plan to change that. Support is a voluntary gift — not a purchase, and not a promise of service or priority help. If you'd rather not pay, an issue report or a store review helps just as much.",
+      zh: "没有功能阉割，也没有收费计划。赞助是自愿赠与，不构成购买或服务承诺。",
+      en: "No locked features, no plan to charge. Support is a voluntary gift, not a purchase or a service promise.",
     },
     channels: [
-      { id: "afdian", label: { zh: "爱发电", en: "Afdian" }, href: "" },
-      { id: "wechat", label: { zh: "微信", en: "WeChat" }, href: "" },
-      { id: "alipay", label: { zh: "支付宝", en: "Alipay" }, href: "" },
-      { id: "international", label: { zh: "海外", en: "International" }, href: "" },
+      { id: "afdian", label: { zh: "爱发电", en: "Afdian" }, href: "https://afdian.com/item/9e24d5f4ed9b11f1b24552540025c377" },
+      { id: "kofi", label: { zh: "Ko-fi", en: "Ko-fi" }, href: "https://ko-fi.com/yabhit" },
     ],
-  },
-  privacy: {
-    title: { zh: "隐私", en: "Privacy" },
-    body: {
-      zh: "这个站点是纯静态页面，没有统计脚本、没有 Cookie、没有第三方字体或图片请求。你访问它时，服务器只看到一次普通的文件请求。各个软件如何处理数据，写在对应产品的详情里。",
-      en: "This site is a static page. No analytics, no cookies, no third-party fonts or images. The server sees an ordinary file request and nothing else. How each product handles data is documented in its own detail panel.",
-    },
   },
   footer: {
     copyright: { zh: "保留所有权利。", en: "All rights reserved." },
@@ -74,6 +70,7 @@ const SITE = {
 const PRODUCTS = [
   {
     slug: "filegrid",
+    short: { zh: "网格文件管理器", en: "Grid file manager" },
     name: "FileGrid",
     group: "app",
     platform: "windows",
@@ -81,8 +78,7 @@ const PRODUCTS = [
     status: "released",
     icon: "assets/img/filegrid/icon.png",
     links: {
-      download: "https://github.com/yabhit/filegrid/releases",
-      source: "https://github.com/yabhit/filegrid",
+      download: "https://github.com/yabhit/downloads/releases/download/filegrid-v1.2.2/filegrid-v1.2.2-windows-amd64.zip",
     },
     shots: ["assets/img/filegrid/shot-1.png"],
     zh: {
@@ -96,7 +92,7 @@ const PRODUCTS = [
         ["右键菜单整理", "删掉用不上的系统菜单项或收进子菜单，可按文件类型限定生效。"],
       ],
       privacy:
-        "只在本机 127.0.0.1:24500 提供界面，不发起任何外部网络请求。配置写在 exe 同目录，整个文件夹搬走即可。",
+        "不联网：界面只在 127.0.0.1:24500 提供，不发起任何外部请求。可读写范围限于你在格子里打开并操作的目录。配置写在 exe 同目录的 config.json，无遥测、无上传，删掉这个文件夹就清干净。",
     },
     en: {
       tagline: "Up to nine folder panes in one browser tab",
@@ -109,21 +105,20 @@ const PRODUCTS = [
         ["Context menu cleanup", "Remove or nest unused shell entries, scoped by file type."],
       ],
       privacy:
-        "Serves its UI on 127.0.0.1:24500 only and makes no outbound requests. Config lives next to the exe, so moving the folder moves everything.",
+        "No network: the UI is served on 127.0.0.1:24500 only. Access is limited to folders you open and act on. Settings live in config.json next to the exe — no telemetry, no uploads, and deleting the folder removes every trace.",
     },
   },
   {
     slug: "lightnotes",
+    short: { zh: "极简 Markdown 笔记", en: "Minimal Markdown" },
     name: "LightNotes",
     group: "extension",
     platform: "chrome",
     version: "1.2.7",
     status: "released",
     icon: "assets/img/lightnotes/icon.png",
-    links: {
-      source: "https://github.com/yabhit/LightNotes",
-    },
-    shots: ["assets/img/lightnotes/shot-1.png"],
+    links: {},
+    shots: [],
     zh: {
       tagline: "极简 Markdown 笔记，存成 .md 文件",
       intro:
@@ -135,7 +130,7 @@ const PRODUCTS = [
         ["双模式导出", "整库合并成一篇，或按笔记分篇导出。"],
       ],
       privacy:
-        "仅使用 storage、unlimitedStorage、identity 权限。同步写入你的 Google Drive，drive.file 范围只能访问本扩展自己创建的文件。",
+        "权限：storage、unlimitedStorage 存本地笔记，identity 仅用于 Google 授权。笔记以 .md 形式存在扩展本地存储；开启同步后写入你自己的 Google Drive，drive.file 范围只能访问本扩展创建的文件，中间没有第三方服务器。卸载扩展或删除 Drive 中的文件夹即清除数据。",
     },
     en: {
       tagline: "Minimal Markdown notes, saved as .md files",
@@ -148,21 +143,19 @@ const PRODUCTS = [
         ["Two export modes", "Merge the whole library into one file, or export note by note."],
       ],
       privacy:
-        "Uses only storage, unlimitedStorage and identity. Sync writes to your Google Drive under the drive.file scope, which can touch only files this extension created.",
+        "Permissions: storage and unlimitedStorage hold notes locally, identity is used only for Google authorisation. Notes are .md files in extension storage; with sync on they go to your own Google Drive under the drive.file scope, which reaches only files this extension created. No third-party server sits in between. Uninstalling the extension or deleting the Drive folder clears the data.",
     },
   },
   {
     slug: "tagbranch",
+    short: { zh: "网址归到书签树", en: "URLs into a tree" },
     name: "TagBranch",
     group: "extension",
     platform: "chrome",
     version: "0.3.0",
     status: "released",
     icon: "assets/img/tagbranch/icon.png",
-    links: {
-      download: "https://github.com/yabhit/TagBranch/releases",
-      source: "https://github.com/yabhit/TagBranch",
-    },
+    links: {},
     shots: [],
     zh: {
       tagline: "把网址归到一棵书签树上",
@@ -175,7 +168,7 @@ const PRODUCTS = [
         ["大屏工作台", "弹窗里快速查，全屏页做结构编辑与整理。"],
       ],
       privacy:
-        "仅使用 storage、activeTab、tabs、identity、alarms、favicon 权限。书签与网址同步到你自己的 Google Drive（drive.appdata），不经过第三方。",
+        "权限：storage、alarms 管理本地状态，tabs、activeTab 读取当前页标题与网址，favicon 取站点图标，identity 用于 Google 授权，bookmarks 仅在你授权后才读取。书签树与网址存在本地；开启同步后写入你自己的 Google Drive（drive.appdata），不经过第三方。删除本地数据或 Drive 中的应用数据即清除。",
     },
     en: {
       tagline: "File URLs into a tree of bookmarks",
@@ -188,21 +181,19 @@ const PRODUCTS = [
         ["Full-page workbench", "Popup for quick lookup, full page for structure editing."],
       ],
       privacy:
-        "Uses storage, activeTab, tabs, identity, alarms and favicon only. Bookmarks and URLs sync to your own Google Drive under drive.appdata.",
+        "Permissions: storage and alarms for local state, tabs and activeTab to read the current page's title and URL, favicon for site icons, identity for Google authorisation, bookmarks only after you grant it. The tree and its URLs live locally; with sync on they go to your own Google Drive under drive.appdata, with no third party involved. Clearing local data or the Drive app data removes them.",
     },
   },
   {
     slug: "calcscope",
+    short: { zh: "浮窗计算器", en: "Popup calculator" },
     name: "CalcScope",
     group: "extension",
     platform: "chrome",
     version: "0.1.1",
     status: "released",
     icon: "assets/img/calcscope/icon.png",
-    links: {
-      download: "https://github.com/yabhit/CalcScope/releases",
-      source: "https://github.com/yabhit/CalcScope",
-    },
+    links: {},
     shots: ["assets/img/calcscope/shot-1.png", "assets/img/calcscope/shot-2.png"],
     zh: {
       tagline: "浮窗算一笔，或画一整屏曲线",
@@ -215,7 +206,7 @@ const PRODUCTS = [
         ["性质查询", "区间最值、阈值反查、增幅倍数，直接给数。"],
       ],
       privacy:
-        "浮窗与大屏全部本地计算。仅在授权后才把快照写入你的 Google Drive（drive.appdata），未授权时功能完整。",
+        "权限：storage 存计算历史与曲线，alarms 用于定时同步，identity 用于 Google 授权。所有计算在本地完成，表达式和结果不外发。仅在授权后把快照写入你自己的 Google Drive（drive.appdata），未授权时就是纯本地工具。清除扩展数据或 Drive 中的应用数据即删除。",
     },
     en: {
       tagline: "A popup for quick maths, a full screen for curves",
@@ -228,7 +219,7 @@ const PRODUCTS = [
         ["Property readout", "Range extremes, inverse threshold lookup and growth multiples, as numbers."],
       ],
       privacy:
-        "All calculation happens locally. A snapshot reaches your Google Drive (drive.appdata) only after you authorise it; without authorisation everything still works.",
+        "Permissions: storage keeps history and curves, alarms drives periodic sync, identity handles Google authorisation. Every calculation runs locally — expressions and results are never sent anywhere. A snapshot reaches your own Google Drive (drive.appdata) only after you authorise it; without that it is purely local. Clearing extension data or the Drive app data deletes it.",
     },
   },
 ];

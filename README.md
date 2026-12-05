@@ -13,6 +13,8 @@ assets/img/<slug>/      每个产品一个目录：icon.png + shot-1..3.png
 .nojekyll               阻止 GitHub Pages 跑 Jekyll
 ```
 
+布局：顶栏 56px 固定（品牌 + 赞助 + GitHub + 语言），内容单栏 920px 居中，底部 86px 产品栏固定，四个产品横向排列、点击切换。
+
 ## 加一个产品
 
 在 `products.js` 的 `PRODUCTS` 数组末尾加一项：
@@ -21,7 +23,7 @@ assets/img/<slug>/      每个产品一个目录：icon.png + shot-1..3.png
 {
   slug: "newsletter",        // 目录名 + URL 锚点，全站唯一
   name: "Newsletter",
-  group: "extension",        // app | extension，决定左栏分组
+  short: { zh: "一句话", en: "One line" },   // 底部产品栏里显示，控制在 10 字内
   platform: "chrome",        // windows | chrome
   version: "1.0.0",
   status: "released",        // released | store
@@ -29,8 +31,7 @@ assets/img/<slug>/      每个产品一个目录：icon.png + shot-1..3.png
   links: {
     download: "",            // 有就渲染下载按钮
     store: "",               // status 为 store 时用这个
-    source: "https://github.com/yabhit/xxx",
-  },
+  },                            // 都没有则显示「即将开放」
   shots: ["assets/img/newsletter/shot-1.png"],
   zh: { tagline: "", intro: "", features: [["名称", "描述"]], privacy: "" },
   en: { tagline: "", intro: "", features: [["Name", "Desc"]], privacy: "" },
@@ -39,17 +40,44 @@ assets/img/<slug>/      每个产品一个目录：icon.png + shot-1..3.png
 
 `status` 改成 `store` 并填上 `store` 链接，按钮会自动从「下载」变成「添加到 Chrome」。不用动模板。
 
+源码不公开，页面上没有源码入口，别加 `source` 字段。
+
+## 分发渠道
+
+所有外发产物集中放在公开仓库 [yabhit/downloads](https://github.com/yabhit/downloads)，每个产品一个 tag 命名空间。源码仓库保持私有。
+
+| 类型 | 渠道 | `links` 填什么 |
+|---|---|---|
+| Chrome 扩展 | Chrome 商店 | `store` + `status: "store"` |
+| Windows 软件 | `yabhit/downloads` | `download` 填资产直链 |
+
+直链格式：
+
+```
+https://github.com/yabhit/downloads/releases/download/<tag>/<asset>
+```
+
+FileGrid 的实例：
+
+```
+https://github.com/yabhit/downloads/releases/download/filegrid-v1.2.2/filegrid-v1.2.2-windows-amd64.zip
+```
+
+**不要用 `releases/latest`**：它指向整个仓库最近发布的那一个 Release，产品多了会指错软件。
+
+私有仓库的 Release 链接不能用，访客未登录一律 404。
+
 ## 换截图
 
 按 `assets/img/<slug>/shot-1.png` 命名，同名覆盖即可。
 
 - 尺寸 1280×800（Chrome 商店同规格，以后上架直接复用）
-- 页面按 16:10 裁切显示（`object-fit: cover`），比例不一致的图也能放，但会裁掉一部分
-- `shots` 是数组，给几张就横向滑动几张
+- 页面按 16:9 裁切显示（`object-fit: cover`），比例不一致的图也能放，但会裁掉一部分
+- `shots` 是数组，给几张就出现左右箭头和圆点，点击切换
 
 ## 填赞助链接
 
-改 `SITE.support.channels` 里各渠道的 `href`。留空显示为虚线「即将开放」状态。
+已填：爱发电、Ko-fi。留空则显示为虚线不可点状态。说明文字在 `SITE.support.note`，鼠标悬停时才显示。
 
 海外渠道需要 PayPal：Ko-fi 和 Buy Me a Coffee 都通过 Stripe 或 PayPal 收款，而 Stripe 不支持中国大陆主体。
 
