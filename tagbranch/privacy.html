@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TagBranch Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg:#20242c; --bg:#fbfaf7; --mut:#667085; --line:#e8e4dc; --acc:#c65b78; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e8e6e2; --bg:#17181c; --mut:#a3a7b0; --line:#33343a; --acc:#ef92ad; } }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px 20px 80px; background:var(--bg); color:var(--fg);
+         font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:17px; margin:32px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  p, li { color:var(--fg); }
+  .sub { color:var(--mut); margin:0 0 24px; font-size:13px; }
+  code { background:rgba(127,127,127,.12); padding:1px 5px; border-radius:4px; font-size:.92em; }
+  ul { padding-left:22px; margin:8px 0; }
+  .lang { margin-top:48px; padding-top:24px; border-top:2px solid var(--line); }
+  a { color:var(--acc); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>TagBranch Privacy Policy</h1>
+<p class="sub">Last updated: 2026-12-06 · Applies to the TagBranch Chrome extension</p>
+
+<h2>1. What data we collect</h2>
+<p><strong>None. We do not collect, receive, or store any of your data on our servers.</strong> TagBranch has no analytics, no advertising, no trackers, and no remote code.</p>
+<p>All data is created by you and stays in two places:</p>
+<ul>
+  <li><strong>Your browser</strong> — via <code>chrome.storage</code>, scoped to this extension.</li>
+  <li><strong>Your own Google Drive</strong> — only after you explicitly sign in. Sync uses the <code>drive.appdata</code> scope, which grants access solely to a hidden app-data folder belonging to your account. We cannot read it, and we never receive a copy.</li>
+</ul>
+<p>You choose which URLs and titles to save. Opening a webpage does not automatically record it. Your browsing history is not collected.</p>
+
+<h2>2. Permissions and why they are used</h2>
+<ul>
+  <li><code>storage</code> — save bookmark trees, links, and local settings.</li>
+  <li><code>activeTab</code>, <code>tabs</code> — read the URL and title of the page you explicitly choose to save, and restore your open page tabs.</li>
+  <li><code>identity</code> — sign you in to your own Google account for optional Drive sync.</li>
+  <li><code>alarms</code> — schedule sync and automatic locking.</li>
+  <li><code>favicon</code> — display site icons in the link list.</li>
+  <li><code>bookmarks</code> (optional) — only when you choose "Import Chrome bookmarks".</li>
+  <li><code>&lt;all_urls&gt;</code> (optional host permission) — only when you choose "Check if links are alive"; each check sends a request to the specific sites you selected to see whether they respond with 404/410 or a server error.</li>
+  <li><code>www.googleapis.com</code> — Google Drive API calls on your behalf.</li>
+</ul>
+
+<h2>3. Third parties</h2>
+<p>The only third-party service used is Google Drive / Google Identity, under your own account. We do not sell, share, or transfer your data to anyone. No data is used for purposes unrelated to the extension's core functions, and no data is used to make credit, employment, or similar decisions.</p>
+
+<h2>4. Removing your data</h2>
+<ul>
+  <li>Uninstalling the extension deletes all locally stored data.</li>
+  <li>To delete synced data: Google Drive → Settings → Manage apps → TagBranch → delete hidden app data.</li>
+  <li>You can also revoke the extension's access at any time in your <a href="https://myaccount.google.com/permissions">Google account permissions</a>.</li>
+</ul>
+
+<h2>5. Children</h2>
+<p>TagBranch is not directed to children under 13, and we do not knowingly collect data from them.</p>
+
+<h2>6. Changes</h2>
+<p>If this policy changes, this page will be updated and the new version will apply to the extension from that date onward.</p>
+
+<h2>7. Contact</h2>
+<p>Questions or concerns: <a href="mailto:dkyab@qq.com">dkyab@qq.com</a></p>
+
+
+<div class="lang" lang="zh-CN">
+<h1>TagBranch 隐私政策</h1>
+<p class="sub">更新于 2026-12-06 · 适用于 TagBranch Chrome 扩展</p>
+
+<h2>1. 我们收集什么</h2>
+<p><strong>什么都不收集。</strong> 我们没有服务器，不接收、不保存你的任何数据；没有统计、没有广告、没有追踪，也没有远程代码。</p>
+<p>你创建的数据只存在两个地方：</p>
+<ul>
+  <li><strong>你的浏览器</strong>——通过 <code>chrome.storage</code>，按扩展隔离。</li>
+  <li><strong>你自己的 Google Drive</strong>——仅在你主动登录后使用，权限范围只有 <code>drive.appdata</code>（你账号下专属于本应用的一个隐藏目录）。我们读不到它，也拿不到副本。</li>
+</ul>
+<p>只有你主动保存的网址和标题才会被记录。打开网页不会自动记录，我们不收集浏览历史。</p>
+
+<h2>2. 权限用途</h2>
+<ul>
+  <li><code>storage</code>：保存书签树、网址和本机设置。</li>
+  <li><code>activeTab</code> / <code>tabs</code>：读取你明确要保存的当前页网址与标题；恢复上次打开的页签。</li>
+  <li><code>identity</code>：登录你自己的 Google 账号，用于可选的 Drive 同步。</li>
+  <li><code>alarms</code>：定时同步与自动上锁。</li>
+  <li><code>favicon</code>：在列表中显示站点图标。</li>
+  <li><code>bookmarks</code>（可选）：仅在你点「导入 Chrome 书签」时使用。</li>
+  <li><code>&lt;all_urls&gt;</code>（可选 host 权限）：仅在你点「检测链接是否失效」时，向你选中的站点发请求判断是否是 404/410 或服务器错误。</li>
+  <li><code>www.googleapis.com</code>：代你调用 Google Drive API。</li>
+</ul>
+
+<h2>3. 第三方</h2>
+<p>唯一涉及的第三方服务是你自己账号下的 Google Drive / Google Identity。我们不出售、不共享、不向任何第三方传输你的数据，不把数据用于与本扩展核心功能无关的用途，也不用于信贷、就业等决策。</p>
+
+<h2>4. 如何删除数据</h2>
+<ul>
+  <li>卸载扩展会删除全部本机数据。</li>
+  <li>删除同步数据：Google Drive → 设置 → 管理应用 → TagBranch → 删除隐藏的应用数据。</li>
+  <li>也可以随时在<a href="https://myaccount.google.com/permissions"> Google 账号权限页</a>撤销本扩展的访问。</li>
+</ul>
+
+<h2>5. 儿童</h2>
+<p>TagBranch 不面向 13 岁以下儿童，我们也不会有意收集他们的数据。</p>
+
+<h2>6. 政策变更</h2>
+<p>如本政策有变更，我们会更新此页，新版本自更新之日起适用于本扩展。</p>
+
+<h2>7. 联系方式</h2>
+<p>问题或意见：<a href="mailto:dkyab@qq.com">dkyab@qq.com</a></p>
+</div>
+
+</main>
+</body>
+</html>
