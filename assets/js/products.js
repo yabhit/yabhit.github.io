@@ -49,8 +49,8 @@ const SITE = {
       en: "No locked features, no plan to charge. Support is a voluntary gift, not a purchase or a service promise.",
     },
     channels: [
-      { id: "afdian", label: { zh: "国内 · 爱发电", en: "CN · Afdian" }, href: "https://afdian.com/item/9e24d5f4ed9b11f1b24552540025c377" },
-      { id: "kofi", label: { zh: "海外 · Ko-fi", en: "Global · Ko-fi" }, href: "https://ko-fi.com/yabhit" },
+      { id: "afdian", label: { zh: "爱发电", en: "Afdian" }, href: "https://afdian.com/item/9e24d5f4ed9b11f1b24552540025c377" },
+      { id: "kofi", label: { zh: "Ko-fi", en: "Ko-fi" }, href: "https://ko-fi.com/yabhit" },
     ],
   },
   footer: {

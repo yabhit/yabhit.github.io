@@ -19,6 +19,19 @@
     '<rect x="3.6" y="9.2" width="3.2" height="1.3" rx="0.65" fill="currentColor"/>' +
     "</svg>";
 
+  const CHANNEL_ICON = {
+    afdian:
+      '<svg class="channel-icon" viewBox="0 0 16 16" aria-hidden="true">' +
+      '<circle cx="8" cy="8" r="7" fill="#1F9A5F"/>' +
+      '<text x="8" y="11.2" font-size="9" font-weight="500" fill="#FFFFFF" text-anchor="middle" font-family="system-ui, sans-serif">¥</text>' +
+      "</svg>",
+    kofi:
+      '<svg class="channel-icon" viewBox="0 0 16 16" aria-hidden="true">' +
+      '<circle cx="8" cy="8" r="7" fill="#0070BA"/>' +
+      '<text x="8" y="11.4" font-size="9" font-weight="500" fill="#FFFFFF" text-anchor="middle" font-family="system-ui, sans-serif">P</text>' +
+      "</svg>",
+  };
+
   let lang = detectLang();
   let current = slugFromHash() || PRODUCTS[0].slug;
 
@@ -132,7 +145,7 @@
       const label = esc(t(c.label));
       const el = document.createElement(c.href ? "a" : "span");
       el.className = "channel" + (c.href ? "" : " is-pending");
-      el.innerHTML = ICON_CARD + "<span>" + label + "</span>";
+      el.innerHTML = (CHANNEL_ICON[c.id] || ICON_CARD) + "<span>" + label + "</span>";
       if (c.href) {
         el.href = c.href;
         el.target = "_blank";
