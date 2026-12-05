@@ -12,6 +12,13 @@
 
   const PLATFORM_LABEL = { windows: "Windows", chrome: "Chrome" };
 
+  const ICON_CARD =
+    '<svg class="channel-icon" viewBox="0 0 16 16" aria-hidden="true">' +
+    '<rect x="1.6" y="3.6" width="12.8" height="8.8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2"/>' +
+    '<path d="M1.6 6.6h12.8" stroke="currentColor" stroke-width="1.2"/>' +
+    '<rect x="3.6" y="9.2" width="3.2" height="1.3" rx="0.65" fill="currentColor"/>' +
+    "</svg>";
+
   let lang = detectLang();
   let current = slugFromHash() || PRODUCTS[0].slug;
 
@@ -125,7 +132,7 @@
       const label = esc(t(c.label));
       const el = document.createElement(c.href ? "a" : "span");
       el.className = "channel" + (c.href ? "" : " is-pending");
-      el.textContent = label;
+      el.innerHTML = ICON_CARD + "<span>" + label + "</span>";
       if (c.href) {
         el.href = c.href;
         el.target = "_blank";
