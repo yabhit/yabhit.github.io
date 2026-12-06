@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TagBranch Support</title>
+<style>
+  :root { color-scheme: light dark; --fg:#20242c; --bg:#fbfaf7; --mut:#667085; --line:#e8e4dc; --acc:#c65b78; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e8e6e2; --bg:#17181c; --mut:#a3a7b0; --line:#33343a; --acc:#ef92ad; } }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px 20px 80px; background:var(--bg); color:var(--fg);
+         font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:16px; margin:28px 0 6px; }
+  .sub { color:var(--mut); margin:0 0 24px; font-size:13px; }
+  .q { margin:22px 0 0; padding-top:18px; border-top:1px solid var(--line); }
+  .q h3 { font-size:15px; margin:0 0 4px; }
+  .q p, .q li { margin:4px 0; }
+  code { background:rgba(127,127,127,.12); padding:1px 5px; border-radius:4px; font-size:.92em; }
+  a { color:var(--acc); }
+  .lang { margin-top:48px; padding-top:24px; border-top:2px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>TagBranch · Support</h1>
+<p class="sub">Chrome extension · Bookmark tree for links, per-tab sets, optional Google Drive sync</p>
+
+<p>Something broken, or not sure how a feature works? Send an email — include your Chrome version and, if possible, the steps that led to the problem.</p>
+<p><strong>Contact:</strong> <a href="mailto:dkyab@qq.com">dkyab@qq.com</a></p>
+
+<div class="q">
+  <h3>Where is my data stored?</h3>
+  <p>In your browser (<code>chrome.storage</code>) and, only if you sign in, in a hidden app-data folder of your own Google Drive. The developer has no server and never receives a copy. See the <a href="https://yabhit.github.io/tagbranch/privacy.html">privacy policy</a>.</p>
+</div>
+
+<div class="q">
+  <h3>Sync says "not connected" or authorization expired</h3>
+  <p>Open the workbench → Settings → Sync → sign in with Google again. If it still fails, revoke the extension at <a href="https://myaccount.google.com/permissions">Google account permissions</a> and reconnect.</p>
+</div>
+
+<div class="q">
+  <h3>I installed a newer build and my bookmarks are gone</h3>
+  <p>Data is tied to the extension ID. If the ID changed, export a JSON backup from the old build (Settings → Tools → Export) and import it into the new one (Settings → Tools → Import JSON backup). Machine settings and the lock password are not part of the backup and must be set again.</p>
+</div>
+
+<div class="q">
+  <h3>How do I delete everything?</h3>
+  <p>Uninstall the extension to remove local data. For synced data: Google Drive → Settings → Manage apps → TagBranch → delete hidden app data.</p>
+</div>
+
+<div class="q">
+  <h3>Why does "Check dead links" ask for permission on every site?</h3>
+  <p>The permission is optional and requested only when you start that check, because each saved URL has to be requested individually to see whether it still responds. Nothing is read from the page and nothing runs in the background.</p>
+</div>
+
+<div class="q">
+  <h3>Translations or feature requests</h3>
+  <p>Email is fine. Include the language you want and what the button or screen is called in your UI.</p>
+</div>
+
+
+<div class="lang" lang="zh-CN">
+<h1>TagBranch · 支持</h1>
+<p class="sub">Chrome 扩展 · 网址书签树 / 每个页签各一套 / 可选同步到自己 Google Drive</p>
+<p>功能不对、或者不确定某处怎么用，直接发邮件；写上 Chrome 版本和复现步骤，会快很多。</p>
+<p><strong>联系邮箱：</strong><a href="mailto:dkyab@qq.com">dkyab@qq.com</a></p>
+
+<div class="q">
+  <h3>数据存在哪里？</h3>
+  <p>存在你的浏览器里（<code>chrome.storage</code>）；只有你主动登录后，才会写进你自己 Google Drive 的一个隐藏应用目录。开发者没有服务器，也拿不到副本。详见<a href="https://yabhit.github.io/tagbranch/privacy.html">隐私政策</a>。</p>
+</div>
+
+<div class="q">
+  <h3>同步显示「未连接」或授权失效</h3>
+  <p>打开工作台 → 设置 → 同步 → 重新用 Google 登录。仍然失败的话，去 <a href="https://myaccount.google.com/permissions">Google 账号权限页</a>撤销本扩展，再重新连接。</p>
+</div>
+
+<div class="q">
+  <h3>换了新版本，书签不见了</h3>
+  <p>数据跟着扩展 ID 走。ID 变了的话：在旧版本「设置 → 工具 → 导出 JSON 备份」，再到新版本「设置 → 工具 → 导入 JSON 备份」。本机设置和锁密码不在备份里，要重新设。</p>
+</div>
+
+<div class="q">
+  <h3>怎么彻底删除数据</h3>
+  <p>卸载扩展会删掉本机数据。同步过的数据：Google Drive → 设置 → 管理应用 → TagBranch → 删除隐藏的应用数据。</p>
+</div>
+
+<div class="q">
+  <h3>「检测链接是否失效」为什么要申请每个网站的权限</h3>
+  <p>那是个可选权限，只在你点开始检测时才申请，因为每个保存的网址都要单独请求一次才知道还通不通。不读取网页内容，也不在后台跑。</p>
+</div>
+
+<div class="q">
+  <h3>翻译或功能建议</h3>
+  <p>发邮件即可，写明想要的语言，以及你说的那个按钮在界面上叫什么。</p>
+</div>
+</div>
+
+</main>
+</body>
+</html>
