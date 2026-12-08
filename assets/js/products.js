@@ -120,7 +120,7 @@ const PRODUCTS = [
     links: {
       store: "https://chromewebstore.google.com/detail/lightnotes/bjjccnkonhlfkhdgjinikmideahcnnmb",
     },
-    shots: [],
+    shots: ["assets/img/lightnotes/shot-1.png", "assets/img/lightnotes/shot-2.png"],
     zh: {
       tagline: "极简 Markdown 笔记，存成 .md 文件",
       intro:
