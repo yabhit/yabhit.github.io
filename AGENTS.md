@@ -41,7 +41,6 @@
 
 | 项 | 说明 |
 |---|---|
-| TagBranch 截图 | `shots: []`，显示虚线占位 |
 | LightNotes 截图 | 原有图暴露调试笔记，已撤，等正式图 |
 | 三个扩展上架 | 上架后改 `status: "store"` + `links.store` |
 
