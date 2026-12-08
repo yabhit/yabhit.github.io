@@ -114,10 +114,12 @@ const PRODUCTS = [
     name: "LightNotes",
     group: "extension",
     platform: "chrome",
-    version: "1.2.7",
-    status: "released",
+    version: "1.2.10",
+    status: "store",
     icon: "assets/img/lightnotes/icon.png",
-    links: {},
+    links: {
+      store: "https://chromewebstore.google.com/detail/lightnotes/bjjccnkonhlfkhdgjinikmideahcnnmb",
+    },
     shots: [],
     zh: {
       tagline: "极简 Markdown 笔记，存成 .md 文件",
@@ -152,10 +154,12 @@ const PRODUCTS = [
     name: "TagBranch",
     group: "extension",
     platform: "chrome",
-    version: "0.3.0",
-    status: "released",
+    version: "1.0.1",
+    status: "store",
     icon: "assets/img/tagbranch/icon.png",
-    links: {},
+    links: {
+      store: "https://chromewebstore.google.com/detail/tagbranch/nkbohdcnifaapdkfafmehcgmfambloba",
+    },
     shots: [],
     zh: {
       tagline: "把网址归到一棵书签树上",
