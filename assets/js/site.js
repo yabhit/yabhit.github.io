@@ -90,12 +90,21 @@
     return '<span class="btn btn-secondary" aria-disabled="true">' + esc(t(SITE.actions.pending)) + "</span>";
   }
 
+  function shotsOf(p) {
+    // 双语截图：{zh:[...], en:[...]}；兼容其它产品仍用纯数组
+    if (p.shots && !Array.isArray(p.shots)) {
+      return p.shots[lang] || p.shots.zh || p.shots.en || [];
+    }
+    return p.shots || [];
+  }
+
   function shotsHTML(p) {
-    if (!p.shots || !p.shots.length) {
+    const shots = shotsOf(p);
+    if (!shots.length) {
       return '<div class="shot-empty">' + esc(t(SITE.labels.placeholder)) + "</div>";
     }
-    const many = p.shots.length > 1;
-    const imgs = p.shots
+    const many = shots.length > 1;
+    const imgs = shots
       .map((src, i) => '<img class="gallery-img' + (i === 0 ? " is-on" : "") + '" src="' + esc(src) + '" alt="' + esc(p.name + " — " + (i + 1)) + '">')
       .join("");
     const nav = many
@@ -106,7 +115,7 @@
       : "";
     const dots = many
       ? '<div class="gallery-dots">' +
-        p.shots.map((src, i) => '<button type="button" class="gallery-dot' + (i === 0 ? " is-on" : "") + '" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>').join("") +
+        shots.map((src, i) => '<button type="button" class="gallery-dot' + (i === 0 ? " is-on" : "") + '" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>').join("") +
         "</div>"
       : "";
     return '<div class="gallery"><div class="gallery-stage">' + imgs + nav + dots + "</div></div>";

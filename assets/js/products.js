@@ -80,7 +80,22 @@ const PRODUCTS = [
     links: {
       download: "https://github.com/yabhit/downloads/releases/download/filegrid-v1.2.2/filegrid-v1.2.2-windows-amd64.zip",
     },
-    shots: ["assets/img/filegrid/shot-1.png"],
+    shots: {
+      zh: [
+        "assets/img/filegrid/shot-1.png",
+        "assets/img/filegrid/shot-2.png",
+        "assets/img/filegrid/shot-3.png",
+        "assets/img/filegrid/shot-4.png",
+        "assets/img/filegrid/shot-5.png",
+      ],
+      en: [
+        "assets/img/filegrid/en/shot-1.png",
+        "assets/img/filegrid/en/shot-2.png",
+        "assets/img/filegrid/en/shot-3.png",
+        "assets/img/filegrid/en/shot-4.png",
+        "assets/img/filegrid/en/shot-5.png",
+      ],
+    },
     zh: {
       tagline: "一个页签里放 1–9 个格子，多目录并排操作",
       intro:
