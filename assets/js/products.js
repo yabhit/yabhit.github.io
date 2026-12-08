@@ -160,7 +160,11 @@ const PRODUCTS = [
     links: {
       store: "https://chromewebstore.google.com/detail/tagbranch/nkbohdcnifaapdkfafmehcgmfambloba",
     },
-    shots: [],
+    shots: [
+      "assets/img/tagbranch/shot-1.png",
+      "assets/img/tagbranch/shot-2.png",
+      "assets/img/tagbranch/shot-3.png",
+    ],
     zh: {
       tagline: "把网址归到一棵书签树上",
       intro:
