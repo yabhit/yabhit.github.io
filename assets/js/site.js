@@ -129,7 +129,7 @@
       '<h2 class="pane-title">' + esc(p.name) + "</h2>" +
       '<div class="pane-meta">' +
       "<span>" + esc(PLATFORM_LABEL[p.platform] || p.platform) + "</span>" +
-      '<span class="chip">' + esc(lang === "zh" ? t(SITE.labels.version) + " " + p.version : "v" + p.version) + "</span>" +
+      (p.status === "store" ? "" : '<span class="chip">' + esc(lang === "zh" ? t(SITE.labels.version) + " " + p.version : "v" + p.version) + "</span>") +
       "</div>" +
       '<div class="pane-actions">' + actionsHTML(p) + "</div>" +
       '<p class="intro">' + esc(d.intro) + "</p>" +
