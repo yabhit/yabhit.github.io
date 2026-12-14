@@ -14,9 +14,9 @@
   --head: 56px;
   --side: 240px;
   --gap: 32px;
-  --wrap: 1160px;
+  --wrap: 1600px;
   --dock-hover: #d3e0f7;
-  --prose: 46em;
+  --prose: 70em;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -279,7 +279,7 @@ img { max-width: 100%; }
   font-size: 14.5px;
 }
 
-.gallery { margin-bottom: 30px; max-width: var(--prose); }
+.gallery { margin-bottom: 30px; }
 
 .gallery-stage {
   position: relative;
@@ -372,7 +372,6 @@ img { max-width: 100%; }
   margin: 0 0 28px;
   padding: 0;
   list-style: none;
-  max-width: var(--prose);
 }
 
 .feature-name {
@@ -403,7 +402,6 @@ img { max-width: 100%; }
   padding: 14px 16px;
   border-radius: 9px;
   background: var(--bg-alt);
-  max-width: var(--prose);
 }
 
 .privacy-note .section-label { margin-bottom: 4px; }
