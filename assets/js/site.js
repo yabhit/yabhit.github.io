@@ -64,7 +64,8 @@
     return (
       '<button type="button" class="dock-card" role="tab" data-slug="' + esc(p.slug) + '"' +
       ' id="tab-' + esc(p.slug) + '" aria-controls="pane" aria-selected="' + (selected ? "true" : "false") + '"' +
-      ' tabindex="' + (selected ? "0" : "-1") + '">' +
+      ' tabindex="' + (selected ? "0" : "-1") + '"' +
+      ' title="' + esc(p.name + " — " + t(p.short)) + '">' +
       '<img class="dock-icon" src="' + esc(p.icon) + '" alt="" width="30" height="30">' +
       '<span class="dock-text">' +
       '<span class="dock-name">' + esc(p.name) + "</span>" +
@@ -154,6 +155,7 @@
       const label = esc(t(c.label));
       const el = document.createElement(c.href ? "a" : "span");
       el.className = "channel" + (c.href ? "" : " is-pending");
+      el.title = t(c.label);
       el.innerHTML = (CHANNEL_ICON[c.id] || ICON_CARD) + "<span>" + label + "</span>";
       if (c.href) {
         el.href = c.href;
@@ -231,7 +233,7 @@
   });
 
   dock.addEventListener("keydown", (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
     const cards = Array.prototype.slice.call(dock.querySelectorAll(".dock-card"));
