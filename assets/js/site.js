@@ -12,6 +12,16 @@
 
   const PLATFORM_LABEL = { windows: "Windows", chrome: "Chrome" };
 
+  const DOWNLOAD_TTL = 6 * 60 * 60 * 1000;
+  const DOWNLOAD_TIERS = [
+    [1000000000, "1B+"], [500000000, "500M+"], [100000000, "100M+"],
+    [50000000, "50M+"], [10000000, "10M+"], [5000000, "5M+"],
+    [1000000, "1M+"], [500000, "500,000+"], [100000, "100,000+"],
+    [50000, "50,000+"], [10000, "10,000+"], [5000, "5,000+"],
+    [1000, "1,000+"], [500, "500+"], [100, "100+"],
+  ];
+  const downloadCounts = {};
+
   const ICON_CARD =
     '<svg class="channel-icon" viewBox="0 0 16 16" aria-hidden="true">' +
     '<rect x="1.6" y="3.6" width="12.8" height="8.8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.2"/>' +
@@ -59,6 +69,81 @@
     return PRODUCTS.find((p) => p.slug === slug) || PRODUCTS[0];
   }
 
+  function downloadTier(n) {
+    if (!n || n <= 100) return "";
+    const hit = DOWNLOAD_TIERS.find((tier) => n >= tier[0]);
+    return hit ? hit[1] : "";
+  }
+
+  function downloadLabel(p) {
+    const c = downloadCounts[p.slug];
+    const tier = c ? downloadTier(c.n) : "";
+    if (!tier) return "";
+    return lang === "zh" ? "累计下载 " + tier : tier + " downloads";
+  }
+
+  function cachedDownload(p) {
+    if (!p.downloads) return;
+    try {
+      const raw = localStorage.getItem("yabhit:dl:" + p.slug);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data && typeof data.n === "number" && typeof data.t === "number") downloadCounts[p.slug] = data;
+    } catch (e) {}
+  }
+
+  function fetchDownloads(p) {
+    if (!p.downloads) return;
+    const c = downloadCounts[p.slug];
+    if (c && Date.now() - c.t < DOWNLOAD_TTL) return;
+    const { repo, assetPrefix } = p.downloads;
+    fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100", {
+      headers: { Accept: "application/vnd.github+json" },
+    })
+      .then((r) => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then((releases) => {
+        let n = 0;
+        if (Array.isArray(releases)) {
+          releases.forEach((rel) => {
+            (rel.assets || []).forEach((a) => {
+              if (typeof a.name === "string" && a.name.indexOf(assetPrefix) === 0) {
+                n += a.download_count || 0;
+              }
+            });
+          });
+        }
+        const data = { n: n, t: Date.now() };
+        downloadCounts[p.slug] = data;
+        try { localStorage.setItem("yabhit:dl:" + p.slug, JSON.stringify(data)); } catch (e) {}
+        updateDownloadChip(p);
+      })
+      .catch(() => {});
+  }
+
+  function updateDownloadChip(p) {
+    if (p.slug !== current) return;
+    const meta = $("#pane .pane-meta");
+    if (!meta) return;
+    const label = downloadLabel(p);
+    const old = $("#dl-count");
+    if (!label) {
+      if (old) old.remove();
+      return;
+    }
+    if (old) {
+      old.textContent = label;
+    } else {
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.id = "dl-count";
+      chip.textContent = label;
+      meta.appendChild(chip);
+    }
+  }
+
   function dockCardHTML(p, selected) {
     const d = p[lang] || p.zh;
     return (
@@ -76,7 +161,21 @@
   }
 
   function renderDock() {
-    dock.innerHTML = PRODUCTS.map((p) => dockCardHTML(p, p.slug === current)).join("");
+    const order = ["app", "extension"];
+    const html = order
+      .map((g) => {
+        const items = PRODUCTS.filter((p) => p.group === g);
+        if (!items.length) return "";
+        return (
+          '<div class="dock-group" role="presentation">' +
+          '<div class="dock-group-label">' + esc(t(SITE.groups[g])) + "</div>" +
+          '<div class="dock-cards" role="presentation">' +
+          items.map((p) => dockCardHTML(p, p.slug === current)).join("") +
+          "</div></div>"
+        );
+      })
+      .join("");
+    dock.innerHTML = html;
     dock.setAttribute("aria-label", lang === "zh" ? "产品切换" : "Product switch");
   }
 
@@ -131,6 +230,7 @@
       '<div class="pane-meta">' +
       "<span>" + esc(PLATFORM_LABEL[p.platform] || p.platform) + "</span>" +
       (p.status === "store" ? "" : '<span class="chip">' + esc(lang === "zh" ? t(SITE.labels.version) + " " + p.version : "v" + p.version) + "</span>") +
+      (downloadLabel(p) ? '<span class="chip" id="dl-count">' + esc(downloadLabel(p)) + "</span>" : "") +
       "</div>" +
       '<div class="pane-actions">' + actionsHTML(p) + "</div>" +
       '<p class="intro">' + esc(d.intro) + "</p>" +
@@ -206,6 +306,15 @@
     renderSupport();
   }
 
+  function initDownloads() {
+    PRODUCTS.forEach((p) => {
+      if (!p.downloads) return;
+      cachedDownload(p);
+      updateDownloadChip(p);
+      fetchDownloads(p);
+    });
+  }
+
   function select(slug, opts) {
     opts = opts || {};
     if (!PRODUCTS.some((p) => p.slug === slug)) return;
@@ -275,4 +384,5 @@
 
   renderAll();
   select(current, { history: false });
+  initDownloads();
 })();

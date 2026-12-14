@@ -80,6 +80,7 @@ const PRODUCTS = [
     links: {
       download: "https://github.com/yabhit/downloads/releases/download/filegrid-v1.4.4/filegrid-v1.4.4-windows-amd64.zip",
     },
+    downloads: { repo: "yabhit/downloads", assetPrefix: "filegrid-" },
     shots: {
       zh: [
         "assets/img/filegrid/shot-1.png",
