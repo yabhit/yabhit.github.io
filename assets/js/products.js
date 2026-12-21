@@ -74,11 +74,11 @@ const PRODUCTS = [
     name: "FileGrid",
     group: "app",
     platform: "windows",
-    version: "2.0.0",
+    version: "2.0.1",
     status: "released",
     icon: "assets/img/filegrid/icon.png",
     links: {
-      download: "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.0/filegrid-v2.0.0-windows-amd64.zip",
+      download: "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.1/filegrid-v2.0.1-windows-amd64.zip",
     },
     downloads: { repo: "yabhit/downloads", assetPrefix: "filegrid-" },
     shots: {
