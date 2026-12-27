@@ -3,55 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LifeLedger 隐私政策</title>
+<title>LifeLedger — Privacy Policy / 隐私政策</title>
+<meta name="description" content="Privacy Policy for LifeLedger, an offline-first personal life journal and finance archive for Android and Windows.">
 <style>
   :root { color-scheme: light; }
-  body { max-width: 760px; margin: 48px auto; padding: 0 20px; font: 16px/1.7 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #1f2328; }
-  h1 { font-size: 28px; margin-bottom: 8px; }
+  body { max-width: 780px; margin: 48px auto; padding: 0 20px; font: 16px/1.7 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #1f2328; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
   h2 { font-size: 20px; margin-top: 32px; border-bottom: 1px solid #d0d7de; padding-bottom: 6px; }
-  .updated { color: #656d76; margin-bottom: 32px; }
+  .updated { color: #656d76; margin-bottom: 28px; font-size: 14px; }
   a { color: #0969da; }
   code { background: #f0f2f5; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
   li { margin: 6px 0; }
+  hr { border: 0; border-top: 1px solid #d0d7de; margin: 40px 0; }
 </style>
 </head>
 <body>
-<h1>LifeLedger 隐私政策</h1>
-<p class="updated">最后更新：2026-12-27</p>
+<h1>LifeLedger Privacy Policy / 隐私政策</h1>
+<p class="updated">Last updated / 最后更新：2026-12-27 · <a href="https://yabhit.github.io/lifeledger/support.html">LifeLedger Home &amp; Support</a> · <a href="https://yabhit.github.io/lifeledger/terms.html">Terms of Service</a></p>
 
-<h2>我们收集哪些数据</h2>
-<p>LifeLedger 是一款离线优先的个人生活与财务档案应用，<strong>不设开发者服务器，也不向开发者或任何第三方收集、上传个人信息</strong>。在您主动启用 Google 云盘同步时，应用仅处理以下三类数据：</p>
-<ol>
-  <li>您自己录入的生活记录、账目、证件资料卡与附件图片；</li>
-  <li>用于访问您 Google 云端硬盘专属目录的 OAuth 访问令牌（仅保存在您设备本机）；</li>
-  <li>您的 Google 账号邮箱地址（<code>userinfo.email</code>，仅用于在应用「同步中心」显示当前已连接的账号）。</li>
-</ol>
-<p>我们不使用任何第三方统计分析、崩溃上报或广告 SDK，也不会读取、修改或删除您 Google 云端硬盘中的其他文件。</p>
+<h2>1. Overview</h2>
+<p><strong>LifeLedger</strong> is a free, local-first personal journal and finance archive application for Android and Windows developed by yabhit. LifeLedger operates <strong>no developer backend servers</strong>, uses no analytics, advertising, or crash-reporting SDKs, and does not sell or share user data with any third party.</p>
 
-<h2>Google 云盘权限说明</h2>
+<h2>2. Google User Data Accessed</h2>
+<p>Google Drive sync in LifeLedger is strictly optional. Only if you explicitly choose to sign in with Google does LifeLedger request the following two non-sensitive OAuth scopes:</p>
 <ul>
-  <li><code>https://www.googleapis.com/auth/drive.file</code>：仅允许读写 LifeLedger 自己创建的专属 <code>LifeLedger</code> 文件夹内的同步文件，无法访问您云端硬盘里的其他任何文件。</li>
-  <li><code>https://www.googleapis.com/auth/userinfo.email</code>：仅用于在界面中标识当前已连接的 Google 账号。</li>
+  <li><code>https://www.googleapis.com/auth/drive.file</code> — Grants access <strong>only</strong> to the dedicated <code>LifeLedger</code> folder and files created by LifeLedger in your own Google Drive. LifeLedger cannot view, read, modify, or delete any other files in your Google Drive.</li>
+  <li><code>https://www.googleapis.com/auth/userinfo.email</code> — Reads your Google account email address solely to display which account is currently connected inside the LifeLedger Sync Center.</li>
 </ul>
 
-<h2>数据如何存储与加密</h2>
+<h2>3. How Data Is Used</h2>
 <ul>
-  <li>所有记录与账目首先保存在您本机的纯文件 Vault 目录中，断网环境下可完整使用。</li>
-  <li>标记为「隐私」的记录、账目与附件在落盘前会通过您设置的隐私密码进行本地加密（<code>.llenc</code>），即使同步到 Google 云端硬盘，云端也仅保存密文。</li>
-  <li>若您未启用 Google 云盘同步，应用不会连接 Google 服务器；您也可仅使用同一 Wi-Fi 下的局域网直连同步。</li>
+  <li>Your personal records, ledger transactions, document cards, and attachments are stored locally on your device first so LifeLedger works fully offline.</li>
+  <li>When you enable Google Drive sync, LifeLedger uploads and downloads only your own Vault files inside your own Google Drive <code>LifeLedger</code> folder to keep your Android phone and Windows PC synchronized.</li>
+  <li>LifeLedger never uses Google user data for advertising, profiling, AI/ML model training, or any purpose unrelated to user-initiated personal file synchronization.</li>
 </ul>
 
-<h2>数据共享与保留</h2>
-<p>LifeLedger 不与任何第三方共享您的数据。所有同步文件均保存在您本人的 Google 账号下，开发者无权访问。</p>
-<p>您可以随时在应用内删除数据，或在 Google 云端硬盘中删除 <code>LifeLedger</code> 文件夹；如需撤销授权，请前往 <a href="https://myaccount.google.com/permissions">Google 账号第三方应用权限</a> 页面移除 LifeLedger。</p>
+<h2>4. Google API Services User Data Policy (Limited Use)</h2>
+<p>LifeLedger's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
-<h2>第三方服务</h2>
-<p>启用 Google 云盘同步时，应用仅与 Google 官方 OAuth 与 Google Drive API 通信。Google 的数据处理方式适用 Google 隐私政策：<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
+<h2>5. Data Storage, Security &amp; Encryption</h2>
+<ul>
+  <li>OAuth access tokens and refresh tokens are stored strictly in local device storage protected by the operating system and are never transmitted to any developer server.</li>
+  <li>Items you mark as private in LifeLedger are encrypted locally on your device (<code>.llenc</code>) using your privacy password before being written to disk or synced to Google Drive.</li>
+  <li>All communication with Google OAuth and Google Drive APIs occurs directly between your device and Google over HTTPS (TLS).</li>
+</ul>
 
-<h2>政策变更</h2>
-<p>若本政策发生变更，我们将更新本页顶部的日期并在本页公布。</p>
+<h2>6. Data Sharing</h2>
+<p><strong>We do not share, sell, rent, or transfer your data to any third parties.</strong> Your synchronized files reside exclusively in your own Google Drive account under your direct control. Google's handling of Drive storage is governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
-<h2>联系方式</h2>
-<p>如有隐私相关问题或数据建议，请联系：<a href="mailto:dkyab@qq.com">dkyab@qq.com</a></p>
+<h2>7. Data Retention &amp; Deletion</h2>
+<ul>
+  <li>LifeLedger retains no copy of your data on developer servers.</li>
+  <li>You may delete local data at any time inside the app or by uninstalling LifeLedger.</li>
+  <li>You may delete cloud-synced data at any time by deleting the <code>LifeLedger</code> folder in your Google Drive.</li>
+  <li>You may revoke LifeLedger's access to your Google account at any time inside the app's Sync Center ("Disconnect") or via <a href="https://myaccount.google.com/permissions">Google Account Third-Party Permissions</a>.</li>
+</ul>
+
+<h2>8. Changes &amp; Contact</h2>
+<p>If this Privacy Policy changes, we will update the date at the top of this page. For any privacy questions or data deletion inquiries, contact: <a href="mailto:dkyab@qq.com">dkyab@qq.com</a>.</p>
+
+<hr>
+
+<h2>中文摘要（LifeLedger 隐私政策）</h2>
+<ul>
+  <li><strong>无开发者服务器</strong>：LifeLedger 不收集、不上传任何个人信息，不接入统计分析、崩溃上报或广告 SDK。</li>
+  <li><strong>最小 Google 权限</strong>：仅在您主动开启 Google 云盘同步时申请 <code>drive.file</code>（仅读写专属 <code>LifeLedger</code> 文件夹，看不到云盘中其他文件）与 <code>userinfo.email</code>（仅用于显示当前连接的账号邮箱）。</li>
+  <li><strong>有限使用声明</strong>：LifeLedger 对从 Google API 获取的信息的使用与传输严格遵守《Google API 服务用户数据政策》（含 Limited Use 有限使用要求）。</li>
+  <li><strong>本地加密与可控删除</strong>：隐私记录在落盘与同步前已本地加密（<code>.llenc</code>）；您可随时在应用内、Google 云端硬盘或 <a href="https://myaccount.google.com/permissions">Google 账号权限管理页</a> 删除数据或撤销授权。</li>
+  <li><strong>联系邮箱</strong>：<a href="mailto:dkyab@qq.com">dkyab@qq.com</a></li>
+</ul>
 </body>
 </html>
