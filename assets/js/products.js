@@ -27,6 +27,10 @@ const SITE = {
   },
   labels: {
     version: { zh: "版本", en: "v" },
+    changelog: { zh: "更新日志", en: "Changelog" },
+    changelogMore: { zh: "查看更早版本", en: "Show older versions" },
+    changelogLess: { zh: "收起更早版本", en: "Hide older versions" },
+    changelogLatest: { zh: "最新", en: "Latest" },
     privacy: { zh: "隐私与数据", en: "Privacy & data" },
     screenshots: { zh: "截图", en: "Screenshots" },
     placeholder: { zh: "截图待补充", en: "Screenshot pending" },
@@ -81,6 +85,7 @@ const PRODUCTS = [
       download: "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.3/filegrid-v2.0.3-windows-amd64.zip",
     },
     downloads: { repo: "yabhit/downloads", assetPrefix: "filegrid-" },
+    changelog: { repo: "yabhit/downloads", path: "filegrid/changelog.json" },
     shots: {
       zh: [
         "assets/img/filegrid/shot-1.png",
@@ -122,6 +127,48 @@ const PRODUCTS = [
       ],
       privacy:
         "No network: the UI is served on 127.0.0.1:24500 only. Access is limited to folders you open and act on. Settings live in config.json next to the exe — no telemetry, no uploads, and deleting the folder removes every trace.",
+    },
+  },
+  {
+    slug: "lifeledger",
+    short: { zh: "生活与财务档案", en: "Life & ledger vault" },
+    name: "LifeLedger",
+    group: "app",
+    platform: "android / windows",
+    version: "0.1.0",
+    status: "released",
+    icon: "assets/img/lifeledger/icon.png",
+    links: {},
+    shots: [
+      "assets/img/lifeledger/shot-1.png",
+      "assets/img/lifeledger/shot-2.png",
+      "assets/img/lifeledger/shot-3.png",
+    ],
+    zh: {
+      tagline: "离线优先的跨端个人生活与财务档案库",
+      intro:
+        "把日常轻记、瞬间照片、层级大纲、长文游记、证件资料卡与多账本收支整合进开放的纯文件 Vault。手机录入、电脑深度整理，隐私记录按项本地加密（.llenc）。",
+      features: [
+        ["五类统一档案", "轻记、瞬间、大纲、长文游记与资料卡统一存为开放纯文件（Markdown / JSONL / YAML）。"],
+        ["多账本与 AA 双口径", "日常与旅行账本合并分析，区分个人净支出与实际现金流出，内置往来与余额校准。"],
+        ["月历与未来规划", "情绪色块月历与倒计时、周期待办联动，完成后自动落入时间轴与习惯统计。"],
+        ["隐私加密与多端同步", "支持 Google 云盘（最小权限 drive.file）、同 Wi-Fi 局域网自动发现扫码配对与本地同步盘。"],
+      ],
+      privacy:
+        "无开发者服务器、无统计与广告。数据本地优先保存，敏感条目在落盘前本地加密（.llenc）。仅在您主动启用 Google 云盘同步时，使用 drive.file 权限读写专属 LifeLedger 文件夹，并使用 userinfo.email 显示当前已连接账号。完整条款见 https://yabhit.github.io/lifeledger/privacy.html 。",
+    },
+    en: {
+      tagline: "Offline-first personal life and finance archive",
+      intro:
+        "Unifies daily logs, photos, outlines, long-form journals, document cards, and multi-book ledgers in an open plain-file Vault for Android and Windows. Sensitive items are encrypted locally (.llenc).",
+      features: [
+        ["Five unified record types", "Logs, moments, outlines, articles, and document cards stored as open Markdown, JSONL, and YAML."],
+        ["Multi-book & AA dual metrics", "Merge daily and trip ledgers with separate personal net expense and actual cash outflow."],
+        ["Calendar & planning", "Mood-coded pixel calendar linked to countdowns, recurring tasks, and habit stats."],
+        ["Local encryption & sync", "Sync via Google Drive (drive.file), zero-config LAN discovery with QR pairing, or local sync folders."],
+      ],
+      privacy:
+        "No developer server, no analytics, no ads. Data is stored locally first and sensitive items are encrypted before write (.llenc). Only when you enable Google Drive sync does LifeLedger use drive.file to access its own LifeLedger folder and userinfo.email to show the signed-in account. Full policy: https://yabhit.github.io/lifeledger/privacy.html",
     },
   },
   {
