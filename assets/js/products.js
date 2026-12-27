@@ -74,15 +74,15 @@ const SITE = {
 const PRODUCTS = [
   {
     slug: "filegrid",
-    short: { zh: "网格文件管理器", en: "Grid file manager" },
+    short: { zh: "文件网格 + 工作台", en: "Grid + workbench" },
     name: "FileGrid",
     group: "app",
     platform: "windows",
-    version: "2.0.3",
+    version: "2.0.4",
     status: "released",
     icon: "assets/img/filegrid/icon.png",
     links: {
-      download: "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.3/filegrid-v2.0.3-windows-amd64.zip",
+      download: "https://github.com/yabhit/downloads/releases/download/filegrid-v2.0.4/filegrid-v2.0.4-windows-amd64.zip",
     },
     downloads: { repo: "yabhit/downloads", assetPrefix: "filegrid-" },
     changelog: { repo: "yabhit/downloads", path: "filegrid/changelog.json" },
@@ -93,6 +93,7 @@ const PRODUCTS = [
         "assets/img/filegrid/shot-3.png",
         "assets/img/filegrid/shot-4.png",
         "assets/img/filegrid/shot-5.png",
+        "assets/img/filegrid/shot-6.png",
       ],
       en: [
         "assets/img/filegrid/en/shot-1.png",
@@ -100,33 +101,38 @@ const PRODUCTS = [
         "assets/img/filegrid/en/shot-3.png",
         "assets/img/filegrid/en/shot-4.png",
         "assets/img/filegrid/en/shot-5.png",
+        "assets/img/filegrid/en/shot-6.png",
       ],
     },
     zh: {
-      tagline: "一个页签里放 1–9 个格子，多目录并排操作",
+      tagline: "一个窗口装下文件操作和项目入口",
       intro:
-        "把 Windows 资源管理器的窗口堆叠，压进一个浏览器页签。每格可挂多个页签、各自记住浏览位置；跨格拖拽即移动，按住 Shift 即复制。纯本地运行，便携，不需要安装任何运行库。",
+        "一个窗口装下文件操作和项目入口。「网格」把 1–9 个文件夹并排摆好：跨格拖拽即移动、按住 Shift 即复制，批量重命名、压缩解压、预览与右键菜单整理都在里面；「工作台」给每个项目一页看板，文件夹、网址、固定程序、流程步骤、待办与进度集中摆放。两者共用同一个本地服务，左上角一键切换；纯本地运行，便携，不需要安装任何运行库。",
       features: [
-        ["网格布局", "1–9 格自由拆分合并，拖边界线整线联动，每格尺寸独立。"],
-        ["跨格拖放", "拖过去即移动，按 Shift 拖即复制；拖到非目录的格子会被拒绝并提示。"],
-        ["批量重命名", "多选后按规则链改名，改前有预览，改后可整批撤销。"],
-        ["右键菜单整理", "删掉用不上的系统菜单项或收进子菜单，可按文件类型限定生效。"],
+        ["多格并排", "1–9 格自由拆分合并，拖边界线整线联动；每格可挂多个页签，各自记住浏览位置。"],
+        ["跨格拖放", "拖过去即移动，按住 Shift 拖即复制；拖到非目录的格子会被拒绝并提示。"],
+        ["预览与压缩解压", "选中即在下方预览图片、文本、代码、Markdown、PDF、Office 与压缩包；右键直接压缩为 zip 或解压，不用另装压缩软件。"],
+        ["批量重命名与右键菜单整理", "多选后按规则链改名，改前有预览、改后可整批撤销；系统右键菜单可删减、收进子菜单或按文件类型限定生效。"],
+        ["项目工作台", "每个项目一页：文件夹、文件、网络路径、网址、固定程序五类入口统一摆放，卡片 / 列表 / 标签三种视图，可打标签跨工作台索引。"],
+        ["流程、待办与进度", "流程步骤四态流转、待办勾选、进度自动聚合；常用布局可存成模板，公共资源组跨项目同步。"],
       ],
       privacy:
-        "不联网：界面只在 127.0.0.1:24500 提供，不发起任何外部请求。可读写范围限于你在格子里打开并操作的目录。配置写在 exe 同目录的 config.json，无遥测、无上传，删掉这个文件夹就清干净。",
+        "不联网：界面只在 127.0.0.1:24500 提供，不发起任何外部请求。可读写范围限于你在格子里打开并操作的目录。配置与工作台布局分别写在 exe 同目录的 config.json 与 workbench.json，无遥测、无上传，删掉这个文件夹就清干净。",
     },
     en: {
-      tagline: "Up to nine folder panes in one browser tab",
+      tagline: "One window for file work and project entry points",
       intro:
-        "Windows Explorer's window sprawl, collapsed into a single tab. Each pane keeps its own tabs and its own place; drag across panes to move, hold Shift to copy. Local-only, portable, no runtime to install.",
+        "One window for both file work and project entry points. The Grid lays out 1–9 folders side by side: drag across panes to move, Shift-drag to copy, with batch rename, zip/unzip, preview and context-menu cleanup built in. The Workbench gives each project its own board for folders, URLs, pinned apps, workflow steps, to-dos and progress. Both share one local service and switch with one click in the top-left corner — local-only, portable, no runtime to install.",
       features: [
-        ["Grid layout", "1–9 panes, free split and merge; drag a border and the whole line follows."],
+        ["Grid layout", "1–9 panes, free split and merge; drag a border and the whole line follows. Each pane keeps its own tabs and its own place."],
         ["Cross-pane drag", "Drag moves, Shift-drag copies; dropping on a non-folder pane is refused."],
-        ["Batch rename", "Rule chains with a preview before and a one-click undo after."],
-        ["Context menu cleanup", "Remove or nest unused shell entries, scoped by file type."],
+        ["Preview & zip", "Select a file to preview images, text, code, Markdown, PDF, Office files and archives below; right-click to zip or unzip with no extra software."],
+        ["Batch rename & menu cleanup", "Rule chains with a preview before and one-click undo after; trim or nest shell menu entries, scoped by file type."],
+        ["Project Workbench", "One board per project: folders, files, network paths, URLs and pinned apps in Card, List or Tag view, with tags and a cross-workspace index."],
+        ["Workflow, to-dos & progress", "Four-state steps, checkable to-dos and automatic progress rollup; save layouts as templates and share resource groups across projects."],
       ],
       privacy:
-        "No network: the UI is served on 127.0.0.1:24500 only. Access is limited to folders you open and act on. Settings live in config.json next to the exe — no telemetry, no uploads, and deleting the folder removes every trace.",
+        "No network: the UI is served on 127.0.0.1:24500 only. Access is limited to folders you open and act on. Settings and Workbench layouts live in config.json and workbench.json next to the exe — no telemetry, no uploads, and deleting the folder removes every trace.",
     },
   },
   {
