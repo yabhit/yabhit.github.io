@@ -13,6 +13,7 @@
   const PLATFORM_LABEL = { windows: "Windows", chrome: "Chrome" };
 
   const DOWNLOAD_TTL = 6 * 60 * 60 * 1000;
+  const CHANGELOG_TTL = 15 * 60 * 1000;
   const DOWNLOAD_TIERS = [
     [1000000000, "1B+"], [500000000, "500M+"], [100000000, "100M+"],
     [50000000, "50M+"], [10000000, "10M+"], [5000000, "5M+"],
@@ -21,6 +22,9 @@
     [1000, "1,000+"], [500, "500+"], [100, "100+"],
   ];
   const downloadCounts = {};
+  const changelogs = {};
+  const changelogExpanded = {};
+  let pendingAnchor = null;
 
   const ICON_CARD =
     '<svg class="channel-icon" viewBox="0 0 16 16" aria-hidden="true">' +
@@ -43,7 +47,9 @@
   };
 
   let lang = detectLang();
-  let current = slugFromHash() || PRODUCTS[0].slug;
+  const initRoute = parseHash();
+  let current = initRoute.slug || PRODUCTS[0].slug;
+  pendingAnchor = initRoute.section;
 
   function detectLang() {
     const q = new URLSearchParams(location.search).get("lang");
@@ -55,9 +61,16 @@
     return list.some((l) => /^zh/i.test(l)) ? "zh" : "en";
   }
 
-  function slugFromHash() {
-    const h = location.hash.replace(/^#/, "");
-    return PRODUCTS.some((p) => p.slug === h) ? h : null;
+  function parseHash() {
+    const raw = location.hash.replace(/^#/, "");
+    if (!raw) return { slug: null, section: null };
+    const m = raw.match(/^([a-z0-9-]+)-(changelog)$/i);
+    if (m && PRODUCTS.some((p) => p.slug === m[1])) {
+      return { slug: m[1], section: m[2].toLowerCase() };
+    }
+    return PRODUCTS.some((p) => p.slug === raw)
+      ? { slug: raw, section: null }
+      : { slug: null, section: null };
   }
 
   function t(obj) {
@@ -123,6 +136,115 @@
       .catch(() => {});
   }
 
+  function cachedChangelog(p) {
+    if (!p.changelog) return;
+    try {
+      const raw = localStorage.getItem("yabhit:cl:" + p.slug);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data && Array.isArray(data.releases) && typeof data.t === "number") changelogs[p.slug] = data;
+    } catch (e) {}
+  }
+
+  function fetchChangelog(p) {
+    if (!p.changelog) return;
+    const c = changelogs[p.slug];
+    if (c && Date.now() - c.t < CHANGELOG_TTL) return;
+    const { repo, path } = p.changelog;
+    const urls = [
+      "https://cdn.jsdelivr.net/gh/" + repo + "@main/" + path,
+      "https://raw.githubusercontent.com/" + repo + "/main/" + path,
+    ];
+    const tryNext = (i) => {
+      if (i >= urls.length) return;
+      fetch(urls[i])
+        .then((r) => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then((obj) => {
+          const list = obj && Array.isArray(obj.releases) ? obj.releases : (Array.isArray(obj) ? obj : []);
+          if (!list.length) return;
+          const data = { releases: list, t: Date.now() };
+          changelogs[p.slug] = data;
+          try { localStorage.setItem("yabhit:cl:" + p.slug, JSON.stringify(data)); } catch (e) {}
+          updateChangelogSection(p);
+        })
+        .catch(() => tryNext(i + 1));
+    };
+    tryNext(0);
+  }
+
+  function releaseLines(rel) {
+    const raw = lang === "en" ? (rel.notesEn || rel.notes || "") : (rel.notes || rel.notesEn || "");
+    return String(raw)
+      .replace(/\r\n/g, "\n")
+      .split("\n")
+      .map((s) => s.replace(/^[-*•·]\s*/, "").trim())
+      .filter(Boolean);
+  }
+
+  function changelogHTML(p) {
+    if (!p.changelog) return "";
+    const data = changelogs[p.slug];
+    const list = data && Array.isArray(data.releases) ? data.releases : [];
+    if (!list.length) {
+      return '<section class="changelog" id="changelog" hidden></section>';
+    }
+    const expanded = !!changelogExpanded[p.slug];
+    const visible = expanded ? list : list.slice(0, 2);
+    const items = visible
+      .map((rel, idx) => {
+        const lines = releaseLines(rel);
+        const body = lines.length
+          ? '<ul class="changelog-notes">' + lines.map((ln) => "<li>" + esc(ln) + "</li>").join("") + "</ul>"
+          : "";
+        return (
+          '<div class="changelog-item">' +
+          '<div class="changelog-head">' +
+          '<span class="changelog-ver">v' + esc(String(rel.version || "").replace(/^v/i, "")) + "</span>" +
+          (idx === 0 ? '<span class="chip changelog-latest">' + esc(t(SITE.labels.changelogLatest)) + "</span>" : "") +
+          (rel.date ? '<span class="changelog-date">' + esc(rel.date) + "</span>" : "") +
+          "</div>" +
+          body +
+          "</div>"
+        );
+      })
+      .join("");
+    const toggle = list.length > 2
+      ? '<button type="button" class="changelog-toggle" data-cl-toggle="1">' +
+        esc(expanded ? t(SITE.labels.changelogLess) : t(SITE.labels.changelogMore) + " (" + (list.length - 2) + ")") +
+        "</button>"
+      : "";
+    return (
+      '<section class="changelog" id="changelog">' +
+      '<p class="section-label">' + esc(t(SITE.labels.changelog)) + "</p>" +
+      '<div class="changelog-list">' + items + "</div>" +
+      toggle +
+      "</section>"
+    );
+  }
+
+  function scrollToPendingAnchor() {
+    if (!pendingAnchor) return;
+    const el = $("#" + pendingAnchor);
+    if (el && !el.hidden) {
+      pendingAnchor = null;
+      requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  }
+
+  function updateChangelogSection(p) {
+    if (p.slug !== current) return;
+    const host = $("#changelog");
+    if (!host) return;
+    const tmp = document.createElement("div");
+    tmp.innerHTML = changelogHTML(p);
+    const next = tmp.firstElementChild;
+    if (next) host.replaceWith(next);
+    scrollToPendingAnchor();
+  }
+
   function updateDownloadChip(p) {
     if (p.slug !== current) return;
     const meta = $("#pane .pane-meta");
@@ -180,14 +302,24 @@
   }
 
   function actionsHTML(p) {
+    let primary = "";
     if (p.status === "store" && p.links.store) {
-      return '<a class="btn btn-primary" href="' + esc(p.links.store) + '" target="_blank" rel="noopener noreferrer">' + esc(t(SITE.actions.store)) + "</a>";
+      primary = '<a class="btn btn-primary" href="' + esc(p.links.store) + '" target="_blank" rel="noopener noreferrer">' + esc(t(SITE.actions.store)) + "</a>";
+    } else if (p.links.download) {
+      const winSuffix = lang === "zh" && (p.platform === "windows" || p.links.android) ? " Windows 版" : (p.links.android ? " Windows" : "");
+      const label = t(SITE.actions.download) + winSuffix;
+      primary = '<a class="btn btn-primary" href="' + esc(p.links.download) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
+    } else {
+      primary = '<span class="btn btn-secondary" aria-disabled="true">' + esc(t(SITE.actions.pending)) + "</span>";
     }
-    if (p.links.download) {
-      const label = t(SITE.actions.download) + (lang === "zh" && p.platform === "windows" ? " Windows 版" : "");
-      return '<a class="btn btn-primary" href="' + esc(p.links.download) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + "</a>";
-    }
-    return '<span class="btn btn-secondary" aria-disabled="true">' + esc(t(SITE.actions.pending)) + "</span>";
+    const androidBtn = p.links.android
+      ? '<a class="btn btn-secondary" href="' + esc(p.links.android) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(t(SITE.actions.download) + (lang === "zh" ? " Android 版" : " Android")) + "</a>"
+      : "";
+    const clBtn = p.changelog
+      ? '<a class="btn btn-secondary" href="#' + esc(p.slug) + '-changelog">' + esc(t(SITE.labels.changelog)) + "</a>"
+      : "";
+    return primary + androidBtn + clBtn;
   }
 
   function shotsOf(p) {
@@ -240,9 +372,11 @@
         .map((f) => '<li><div class="feature-name">' + esc(f[0]) + '</div><p class="feature-desc">' + esc(f[1]) + "</p></li>")
         .join("") +
       "</ul>" +
+      changelogHTML(p) +
       '<div class="privacy-note"><p class="section-label">' + esc(t(SITE.labels.privacy)) + "</p><p>" + esc(d.privacy) + "</p></div>";
 
     pane.setAttribute("aria-labelledby", "tab-" + p.slug);
+    scrollToPendingAnchor();
   }
 
   function renderSupport() {
@@ -308,10 +442,16 @@
 
   function initDownloads() {
     PRODUCTS.forEach((p) => {
-      if (!p.downloads) return;
-      cachedDownload(p);
-      updateDownloadChip(p);
-      fetchDownloads(p);
+      if (p.downloads) {
+        cachedDownload(p);
+        updateDownloadChip(p);
+        fetchDownloads(p);
+      }
+      if (p.changelog) {
+        cachedChangelog(p);
+        updateChangelogSection(p);
+        fetchChangelog(p);
+      }
     });
   }
 
@@ -365,6 +505,12 @@
   });
 
   pane.addEventListener("click", (e) => {
+    const clToggle = e.target.closest("[data-cl-toggle]");
+    if (clToggle) {
+      changelogExpanded[current] = !changelogExpanded[current];
+      updateChangelogSection(bySlug(current));
+      return;
+    }
     const nav = e.target.closest(".gallery-nav");
     const dot = e.target.closest(".gallery-dot");
     if (!nav && !dot) return;
@@ -378,8 +524,13 @@
   });
 
   window.addEventListener("hashchange", () => {
-    const s = slugFromHash();
-    if (s && s !== current) select(s, { history: false });
+    const route = parseHash();
+    if (route.section) pendingAnchor = route.section;
+    if (route.slug && route.slug !== current) {
+      select(route.slug, { history: false });
+    } else if (route.section) {
+      scrollToPendingAnchor();
+    }
   });
 
   renderAll();

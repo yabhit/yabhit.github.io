@@ -134,11 +134,16 @@ const PRODUCTS = [
     short: { zh: "生活与财务档案", en: "Life & ledger vault" },
     name: "LifeLedger",
     group: "app",
-    platform: "android / windows",
+    platform: "Android · Windows",
     version: "0.1.0",
     status: "released",
     icon: "assets/img/lifeledger/icon.png",
-    links: {},
+    links: {
+      download: "https://github.com/yabhit/downloads/releases/download/lifeledger-v0.1.0/lifeledger-v0.1.0-windows-amd64.zip",
+      android: "https://github.com/yabhit/downloads/releases/download/lifeledger-v0.1.0/lifeledger-v0.1.0-android.apk",
+    },
+    downloads: { repo: "yabhit/downloads", assetPrefix: "lifeledger-" },
+    changelog: { repo: "yabhit/downloads", path: "lifeledger/changelog.json" },
     shots: [
       "assets/img/lifeledger/shot-1.png",
       "assets/img/lifeledger/shot-2.png",
