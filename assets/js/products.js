@@ -10,8 +10,8 @@ const SITE = {
       en: "Fewer features, finished properly.",
     },
     sub: {
-      zh: "浏览器扩展与本地软件。不需要账号，不收集数据，全部在本地运行。",
-      en: "Browser extensions and local-first tools. No accounts, no telemetry, everything runs on your machine.",
+      zh: "浏览器扩展与本地软件。不需要账号，不收集数据，数据保存在本地。",
+      en: "Browser extensions and local-first tools. No accounts, no telemetry, your data stays on your device.",
     },
     primary: { zh: "浏览软件", en: "Browse" },
     secondary: { zh: "支持开发", en: "Support" },
@@ -44,13 +44,13 @@ const SITE = {
   },
   support: {
     note: {
-      zh: "这些工具免费且会一直免费。赞助是自愿赠与，不构成购买或服务承诺。",
-      en: "Free to use, free to stay. Support is a voluntary gift, not a purchase or a service promise.",
+      zh: "如果这些工具帮到了你，欢迎赞助支持它们持续更新。",
+      en: "If these tools help you, consider supporting their ongoing development.",
     },
-    title: { zh: "这些工具免费，且会一直免费。", en: "Free to use, free to stay" },
+    title: { zh: "这些工具免费，也会一直免费。", en: "Free to use, free to stay" },
     body: {
-      zh: "没有功能阉割，也没有收费计划。赞助是自愿赠与，不构成购买或服务承诺。",
-      en: "No locked features, no plan to charge. Support is a voluntary gift, not a purchase or a service promise.",
+      zh: "没有功能阉割，也没有收费计划。如果它们为你省下了时间，欢迎请作者喝杯咖啡，支持后续的开发与维护。",
+      en: "No locked features, no plan to charge. If these tools save you time, consider buying the developer a coffee to support ongoing work.",
     },
     channels: [
       { id: "afdian", label: { zh: "爱发电", en: "Afdian" }, href: "https://afdian.com/item/9e24d5f4ed9b11f1b24552540025c377" },
@@ -60,12 +60,16 @@ const SITE = {
   footer: {
     copyright: { zh: "保留所有权利。", en: "All rights reserved." },
     trademark: {
-      zh: "Chrome 是 Google LLC 的商标。此处仅用于说明兼容性，不表示任何形式的背书或关联。",
-      en: "Chrome is a trademark of Google LLC. It is referenced here only to describe compatibility, and implies no endorsement or affiliation.",
+      zh: "Chrome 是 Google LLC 的商标。",
+      en: "Chrome is a trademark of Google LLC.",
+    },
+    usage: {
+      zh: "软件著作权归作者所有。可免费使用（含个人与工作用途），也欢迎把官方页面分享给需要的人；未经许可，请勿破解、篡改、二次打包或付费转售。商业分发或合作欢迎联系。",
+      en: "Copyright in the software belongs to the author. Free to use, including for work. Feel free to share the official page. Please do not crack, tamper with, repackage or resell it without permission — get in touch for commercial distribution or partnership.",
     },
     disclaimer: {
-      zh: "本站软件按「现状」提供，不含任何明示或默示担保。第三方平台的下载与使用受其自身条款约束。",
-      en: "Software on this site is provided as is, without warranty of any kind. Downloads from third-party platforms are governed by their own terms.",
+      zh: "软件持续维护与更新；第三方平台上的下载与使用以其自身条款为准。",
+      en: "Actively maintained and updated. Downloads from third-party platforms are subject to their own terms.",
     },
     contact: { zh: "联系", en: "Contact" },
   },
@@ -107,7 +111,7 @@ const PRODUCTS = [
     zh: {
       tagline: "一个窗口装下文件操作和项目入口",
       intro:
-        "一个窗口装下文件操作和项目入口。「网格」把 1–9 个文件夹并排摆好：跨格拖拽即移动、按住 Shift 即复制，批量重命名、压缩解压、预览与右键菜单整理都在里面；「工作台」给每个项目一页看板，文件夹、网址、固定程序、流程步骤、待办与进度集中摆放。两者共用同一个本地服务，左上角一键切换；纯本地运行，便携，不需要安装任何运行库。",
+        "一个窗口装下文件操作和项目入口。「网格」把 1–9 个文件夹并排摆好：跨格拖拽即移动、按住 Shift 即复制，批量重命名、压缩解压、预览与右键菜单整理都在里面；「工作台」给每个项目一页看板，文件夹、网址、固定程序、流程步骤、待办与进度集中摆放。两者共用同一个本地服务，左上角一键切换；数据保存在本地，便携，不需要安装任何运行库。",
       features: [
         ["多格并排", "1–9 格自由拆分合并，拖边界线整线联动；每格可挂多个页签，各自记住浏览位置。"],
         ["跨格拖放", "拖过去即移动，按住 Shift 拖即复制；拖到非目录的格子会被拒绝并提示。"],
@@ -117,12 +121,12 @@ const PRODUCTS = [
         ["流程、待办与进度", "流程步骤四态流转、待办勾选、进度自动聚合；常用布局可存成模板，公共资源组跨项目同步。"],
       ],
       privacy:
-        "不联网：界面只在 127.0.0.1:24500 提供，不发起任何外部请求。可读写范围限于你在格子里打开并操作的目录。配置与工作台布局分别写在 exe 同目录的 config.json 与 workbench.json，无遥测、无上传，删掉这个文件夹就清干净。",
+        "本地优先：界面只在 127.0.0.1:24500 提供，文件操作限于你在格子里打开并操作的目录。联网仅用于检查版本更新（默认每天一次，可在设置中关闭）、你确认后从 GitHub Releases 下载新版，以及为工作台里的网址获取站点图标。不收集、不上传你的文件与使用数据，无遥测。配置、工作台布局与更新记录写在 exe 同目录的 JSON 文件里，删掉这个文件夹就清干净。",
     },
     en: {
       tagline: "One window for file work and project entry points",
       intro:
-        "One window for both file work and project entry points. The Grid lays out 1–9 folders side by side: drag across panes to move, Shift-drag to copy, with batch rename, zip/unzip, preview and context-menu cleanup built in. The Workbench gives each project its own board for folders, URLs, pinned apps, workflow steps, to-dos and progress. Both share one local service and switch with one click in the top-left corner — local-only, portable, no runtime to install.",
+        "One window for both file work and project entry points. The Grid lays out 1–9 folders side by side: drag across panes to move, Shift-drag to copy, with batch rename, zip/unzip, preview and context-menu cleanup built in. The Workbench gives each project its own board for folders, URLs, pinned apps, workflow steps, to-dos and progress. Both share one local service and switch with one click in the top-left corner — local-first, portable, no runtime to install.",
       features: [
         ["Grid layout", "1–9 panes, free split and merge; drag a border and the whole line follows. Each pane keeps its own tabs and its own place."],
         ["Cross-pane drag", "Drag moves, Shift-drag copies; dropping on a non-folder pane is refused."],
@@ -132,7 +136,7 @@ const PRODUCTS = [
         ["Workflow, to-dos & progress", "Four-state steps, checkable to-dos and automatic progress rollup; save layouts as templates and share resource groups across projects."],
       ],
       privacy:
-        "No network: the UI is served on 127.0.0.1:24500 only. Access is limited to folders you open and act on. Settings and Workbench layouts live in config.json and workbench.json next to the exe — no telemetry, no uploads, and deleting the folder removes every trace.",
+        "Local-first: the UI is served on 127.0.0.1:24500 only, and file access is limited to folders you open and act on. Network access is used only for version checks (once a day by default, can be disabled in settings), downloading an update from GitHub Releases after you confirm, and fetching site icons for URLs you add to the Workbench. No telemetry, and your files and usage data are never collected or uploaded. Settings, Workbench layouts and update state live in JSON files next to the exe — deleting the folder removes every trace.",
     },
   },
   {
@@ -166,7 +170,7 @@ const PRODUCTS = [
         ["隐私加密与多端同步", "支持 Google 云盘（最小权限 drive.file）、同 Wi-Fi 局域网自动发现扫码配对与本地同步盘。"],
       ],
       privacy:
-        "无开发者服务器、无统计与广告。数据本地优先保存，敏感条目在落盘前本地加密（.llenc）。仅在您主动启用 Google 云盘同步时，使用 drive.file 权限读写专属 LifeLedger 文件夹，并使用 userinfo.email 显示当前已连接账号。完整条款见 https://yabhit.github.io/lifeledger/privacy.html 。",
+        "无开发者服务器、无统计与广告。数据本地优先保存，敏感条目在落盘前本地加密（.llenc）。仅在您主动启用同步时才会联网，数据写入您选择的同步目标：Google 云盘（drive.file 权限读写专属 LifeLedger 文件夹，userinfo.email 用于显示当前已连接账号）、同局域网设备、本地同步文件夹，或您自行配置的 WebDAV / S3 服务。完整条款见 https://yabhit.github.io/lifeledger/privacy.html 。",
     },
     en: {
       tagline: "Offline-first personal life and finance archive",
@@ -179,7 +183,7 @@ const PRODUCTS = [
         ["Local encryption & sync", "Sync via Google Drive (drive.file), zero-config LAN discovery with QR pairing, or local sync folders."],
       ],
       privacy:
-        "No developer server, no analytics, no ads. Data is stored locally first and sensitive items are encrypted before write (.llenc). Only when you enable Google Drive sync does LifeLedger use drive.file to access its own LifeLedger folder and userinfo.email to show the signed-in account. Full policy: https://yabhit.github.io/lifeledger/privacy.html",
+        "No developer server, no analytics, no ads. Data is stored locally first and sensitive items are encrypted before write (.llenc). Network access happens only when you enable sync, writing to the target you choose: Google Drive (drive.file for its own LifeLedger folder, userinfo.email to show the signed-in account), devices on your local network, local sync folders, or a WebDAV / S3 endpoint you configure yourself. Full policy: https://yabhit.github.io/lifeledger/privacy.html",
     },
   },
   {
@@ -206,7 +210,7 @@ const PRODUCTS = [
         ["双模式导出", "整库合并成一篇，或按笔记分篇导出。"],
       ],
       privacy:
-        "权限：storage、unlimitedStorage 存本地笔记，identity 仅用于 Google 授权。笔记以 .md 形式存在扩展本地存储；开启同步后写入你自己的 Google Drive，drive.file 范围只能访问本扩展创建的文件，中间没有第三方服务器。卸载扩展或删除 Drive 中的文件夹即清除数据。",
+        "权限：storage、unlimitedStorage 存本地笔记，identity 仅用于 Google 授权，clipboardRead 仅用于你主动粘贴或复制笔记内容。笔记以 .md 形式存在扩展本地存储；开启同步后写入你自己的 Google Drive，drive.file 范围只能访问本扩展创建的文件，中间没有第三方服务器。卸载扩展或删除 Drive 中的文件夹即清除数据。",
     },
     en: {
       tagline: "Minimal Markdown notes, saved as .md files",
@@ -219,7 +223,7 @@ const PRODUCTS = [
         ["Two export modes", "Merge the whole library into one file, or export note by note."],
       ],
       privacy:
-        "Permissions: storage and unlimitedStorage hold notes locally, identity is used only for Google authorisation. Notes are .md files in extension storage; with sync on they go to your own Google Drive under the drive.file scope, which reaches only files this extension created. No third-party server sits in between. Uninstalling the extension or deleting the Drive folder clears the data.",
+        "Permissions: storage and unlimitedStorage hold notes locally, identity is used only for Google authorisation, clipboardRead only when you paste or copy note content yourself. Notes are .md files in extension storage; with sync on they go to your own Google Drive under the drive.file scope, which reaches only files this extension created. No third-party server sits in between. Uninstalling the extension or deleting the Drive folder clears the data.",
     },
   },
   {
@@ -250,7 +254,7 @@ const PRODUCTS = [
         ["大屏工作台", "弹窗里快速查，全屏页做结构编辑与整理。"],
       ],
       privacy:
-        "权限：storage、alarms 管理本地状态，tabs、activeTab 读取当前页标题与网址，favicon 取站点图标，identity 用于 Google 授权，bookmarks 仅在你授权后才读取。书签树与网址存在本地；开启同步后写入你自己的 Google Drive（drive.appdata），不经过第三方。删除本地数据或 Drive 中的应用数据即清除。",
+        "权限：storage、alarms 管理本地状态，tabs、activeTab 读取当前页标题与网址，favicon 取站点图标，identity 用于 Google 授权，bookmarks 仅在你授权后才读取；检测链接是否有效时才申请站点访问权限，仅请求你选中的网址。书签树与网址存在本地；开启同步后写入你自己的 Google Drive（drive.appdata），不经过第三方。删除本地数据或 Drive 中的应用数据即清除。",
     },
     en: {
       tagline: "File URLs into a tree of bookmarks",
@@ -263,7 +267,7 @@ const PRODUCTS = [
         ["Full-page workbench", "Popup for quick lookup, full page for structure editing."],
       ],
       privacy:
-        "Permissions: storage and alarms for local state, tabs and activeTab to read the current page's title and URL, favicon for site icons, identity for Google authorisation, bookmarks only after you grant it. The tree and its URLs live locally; with sync on they go to your own Google Drive under drive.appdata, with no third party involved. Clearing local data or the Drive app data removes them.",
+        "Permissions: storage and alarms for local state, tabs and activeTab to read the current page's title and URL, favicon for site icons, identity for Google authorisation, bookmarks only after you grant it; site access is requested only when you run the dead-link check, and only the URLs you selected are requested. The tree and its URLs live locally; with sync on they go to your own Google Drive under drive.appdata, with no third party involved. Clearing local data or the Drive app data removes them.",
     },
   },
   {
@@ -288,7 +292,7 @@ const PRODUCTS = [
         ["性质查询", "区间最值、阈值反查、增幅倍数，直接给数。"],
       ],
       privacy:
-        "权限：storage 存计算历史与曲线，alarms 用于定时同步，identity 用于 Google 授权。所有计算在本地完成，表达式和结果不外发。仅在授权后把快照写入你自己的 Google Drive（drive.appdata），未授权时就是纯本地工具。清除扩展数据或 Drive 中的应用数据即删除。",
+        "权限：storage 存计算历史与曲线，alarms 用于定时同步，identity 用于 Google 授权。所有计算在本地完成，表达式和结果不外发。汇率面板刷新时会向 open.er-api.com 请求公开汇率（不携带表达式或历史），失败时使用内置基线。仅在授权后把快照写入你自己的 Google Drive（drive.appdata）；未授权时，除刷新汇率外不联网。",
     },
     en: {
       tagline: "A popup for quick maths, a full screen for curves",
@@ -301,7 +305,7 @@ const PRODUCTS = [
         ["Property readout", "Range extremes, inverse threshold lookup and growth multiples, as numbers."],
       ],
       privacy:
-        "Permissions: storage keeps history and curves, alarms drives periodic sync, identity handles Google authorisation. Every calculation runs locally — expressions and results are never sent anywhere. A snapshot reaches your own Google Drive (drive.appdata) only after you authorise it; without that it is purely local. Clearing extension data or the Drive app data deletes it.",
+        "Permissions: storage keeps history and curves, alarms drives periodic sync, identity handles Google authorisation. Every calculation runs locally — expressions and results are never sent anywhere. Refreshing the currency panel fetches public rates from open.er-api.com (no expressions or history attached), falling back to built-in baseline rates. A snapshot reaches your own Google Drive (drive.appdata) only after you authorise it; without that, the extension makes no network requests apart from rate refreshes.",
     },
   },
 ];

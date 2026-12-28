@@ -19,7 +19,7 @@
 </head>
 <body>
 <h1>LifeLedger Privacy Policy / 隐私政策</h1>
-<p class="updated">Last updated / 最后更新：2026-12-27 · <a href="https://yabhit.github.io/lifeledger/support.html">LifeLedger Home &amp; Support</a> · <a href="https://yabhit.github.io/lifeledger/terms.html">Terms of Service</a></p>
+<p class="updated">Last updated / 最后更新：2026-12-28 · <a href="https://yabhit.github.io/lifeledger/support.html">LifeLedger Home &amp; Support</a> · <a href="https://yabhit.github.io/lifeledger/terms.html">Terms of Service</a></p>
 
 <h2>1. Overview</h2>
 <p><strong>LifeLedger</strong> is a free, local-first personal journal and finance archive application for Android and Windows developed by yabhit. LifeLedger operates <strong>no developer backend servers</strong>, uses no analytics, advertising, or crash-reporting SDKs, and does not sell or share user data with any third party.</p>
@@ -36,6 +36,7 @@
   <li>Your personal records, ledger transactions, document cards, and attachments are stored locally on your device first so LifeLedger works fully offline.</li>
   <li>When you enable Google Drive sync, LifeLedger uploads and downloads only your own Vault files inside your own Google Drive <code>LifeLedger</code> folder to keep your Android phone and Windows PC synchronized.</li>
   <li>LifeLedger never uses Google user data for advertising, profiling, AI/ML model training, or any purpose unrelated to user-initiated personal file synchronization.</li>
+  <li>Besides Google Drive, LifeLedger also supports optional sync to devices on your local network, local sync folders, or a WebDAV / S3 endpoint you configure yourself. In those cases data is sent only to the target you enter; the developer never receives a copy.</li>
 </ul>
 
 <h2>4. Google API Services User Data Policy (Limited Use)</h2>
@@ -49,7 +50,7 @@
 </ul>
 
 <h2>6. Data Sharing</h2>
-<p><strong>We do not share, sell, rent, or transfer your data to any third parties.</strong> Your synchronized files reside exclusively in your own Google Drive account under your direct control. Google's handling of Drive storage is governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p><strong>We do not share, sell, rent, or transfer your data to any third parties.</strong> When synced to Google Drive, your files reside exclusively in your own Google Drive account under your direct control; when synced via LAN, local folders, or a WebDAV / S3 endpoint, they stay within the targets you configured. Google's handling of Drive storage is governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
 <h2>7. Data Retention &amp; Deletion</h2>
 <ul>
@@ -69,6 +70,7 @@
   <li><strong>无开发者服务器</strong>：LifeLedger 不收集、不上传任何个人信息，不接入统计分析、崩溃上报或广告 SDK。</li>
   <li><strong>最小 Google 权限</strong>：仅在您主动开启 Google 云盘同步时申请 <code>drive.file</code>（仅读写专属 <code>LifeLedger</code> 文件夹，看不到云盘中其他文件）与 <code>userinfo.email</code>（仅用于显示当前连接的账号邮箱）。</li>
   <li><strong>有限使用声明</strong>：LifeLedger 对从 Google API 获取的信息的使用与传输严格遵守《Google API 服务用户数据政策》（含 Limited Use 有限使用要求）。</li>
+  <li><strong>可选同步方式</strong>：除 Google 云盘外，也可选择局域网设备、本地同步文件夹，或您自行配置的 WebDAV / S3 服务；数据只发往您填写的目标，开发者不接触副本。</li>
   <li><strong>本地加密与可控删除</strong>：隐私记录在落盘与同步前已本地加密（<code>.llenc</code>）；您可随时在应用内、Google 云端硬盘或 <a href="https://myaccount.google.com/permissions">Google 账号权限管理页</a> 删除数据或撤销授权。</li>
   <li><strong>联系邮箱</strong>：<a href="mailto:dkyab@qq.com">dkyab@qq.com</a></li>
 </ul>

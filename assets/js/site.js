@@ -418,8 +418,8 @@
       desc.setAttribute(
         "content",
         lang === "zh"
-          ? "个人开发的浏览器扩展与本地软件。不需要账号，不收集数据，全部在本地运行。"
-          : "Browser extensions and local-first software, built by one person. No accounts, no telemetry."
+          ? "个人开发的浏览器扩展与本地软件。不需要账号，不收集数据，数据保存在本地。"
+          : "Browser extensions and local-first software, built by one person. No accounts, no telemetry, your data stays on your device."
       );
     }
 
