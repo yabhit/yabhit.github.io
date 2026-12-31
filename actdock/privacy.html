@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActDock — Privacy Policy / 隐私政策</title>
+<meta name="description" content="Privacy Policy for ActDock, a Windows desktop action launcher and automation tool with optional Google Drive appData sync.">
+<style>
+  :root { color-scheme: light; }
+  body { max-width: 780px; margin: 48px auto; padding: 0 20px; font: 16px/1.7 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color: #1f2328; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  h2 { font-size: 20px; margin-top: 32px; border-bottom: 1px solid #d0d7de; padding-bottom: 6px; }
+  .updated { color: #656d76; margin-bottom: 28px; font-size: 14px; }
+  a { color: #0969da; }
+  code { background: #f0f2f5; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+  li { margin: 6px 0; }
+  hr { border: 0; border-top: 1px solid #d0d7de; margin: 40px 0; }
+</style>
+</head>
+<body>
+<h1>ActDock Privacy Policy / 隐私政策</h1>
+<p class="updated">Last updated / 最后更新：2026-12-31 · <a href="https://yabhit.github.io/actdock/support.html">ActDock Home &amp; Support</a> · <a href="https://yabhit.github.io/actdock/terms.html">Terms of Service</a></p>
+
+<h2>1. Overview</h2>
+<p><strong>ActDock</strong> is a local-first Windows desktop action launcher and automation tool developed by yabhit. ActDock operates <strong>no developer backend servers</strong>, uses no analytics, advertising, or crash-reporting SDKs, and does not sell or share user data with any third party.</p>
+
+<h2>2. Google User Data Accessed</h2>
+<p>Google Drive sync in ActDock is strictly optional. Only if you explicitly choose to sign in with Google does ActDock request the following single non-sensitive OAuth scope:</p>
+<ul>
+  <li><code>https://www.googleapis.com/auth/drive.appdata</code> — Grants access <strong>only</strong> to ActDock's own hidden application data folder in your Google Drive. ActDock cannot view, read, modify, or delete any other files in your Google Drive.</li>
+</ul>
+
+<h2>3. How Data Is Used</h2>
+<ul>
+  <li>Your panel layouts, action bindings, and local settings are stored locally on your Windows PC under <code>%LOCALAPPDATA%\ActDock\</code> so ActDock works fully offline.</li>
+  <li>When you enable Google Drive sync, ActDock uploads and downloads only your panel layout configuration file (<code>library.json</code>) inside its hidden Google Drive <code>appDataFolder</code> to keep your own Windows devices synchronized.</li>
+  <li>Local settings (such as trigger hotkeys, pause state, and OAuth credentials/tokens) and action script files are <strong>not</strong> uploaded to Google Drive.</li>
+  <li>ActDock never uses Google user data for advertising, profiling, AI/ML model training, or any purpose unrelated to user-initiated layout synchronization.</li>
+</ul>
+
+<h2>4. Google API Services User Data Policy (Limited Use)</h2>
+<p>ActDock's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>5. Data Storage &amp; Security</h2>
+<ul>
+  <li>OAuth access tokens and refresh tokens are encrypted locally using Windows DPAPI (bound to your current Windows user account) in <code>%LOCALAPPDATA%\ActDock\token.bin</code> and are never transmitted to any developer server.</li>
+  <li>All communication with Google OAuth and Google Drive APIs occurs directly between your device and Google over HTTPS (TLS).</li>
+</ul>
+
+<h2>6. Data Sharing</h2>
+<p><strong>We do not share, sell, rent, or transfer your data to any third parties.</strong> When synced to Google Drive, your configuration resides exclusively in your own Google Drive account under your direct control. Google's handling of Drive storage is governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2>7. Data Retention &amp; Deletion</h2>
+<ul>
+  <li>ActDock retains no copy of your data on developer servers.</li>
+  <li>You may delete local data at any time by removing <code>%LOCALAPPDATA%\ActDock\</code> or uninstalling ActDock.</li>
+  <li>You may revoke ActDock's access to your Google account at any time inside ActDock's Sync Settings ("Sign out") or via <a href="https://myaccount.google.com/permissions">Google Account Third-Party Permissions</a>, and delete hidden app data via Google Drive Settings → Manage apps → ActDock.</li>
+</ul>
+
+<h2>8. Changes &amp; Contact</h2>
+<p>If this Privacy Policy changes, we will update the date at the top of this page. For any privacy questions or data deletion inquiries, contact: <a href="mailto:dkyab@qq.com">dkyab@qq.com</a>.</p>
+
+<hr>
+
+<h2>中文摘要（ActDock 隐私政策）</h2>
+<ul>
+  <li><strong>无开发者服务器</strong>：ActDock 不收集、不上传任何个人信息，不接入统计分析、崩溃上报或广告 SDK。</li>
+  <li><strong>最小 Google 权限</strong>：仅在您主动开启 Google 云同步时申请唯一非敏感范围 <code>drive.appdata</code>（仅读写 ActDock 自己的隐藏应用数据文件夹，看不到您云盘中的任何其他文件）。</li>
+  <li><strong>同步范围</strong>：仅同步面板布局配置 <code>library.json</code>；本机呼出键、暂停开关、登录令牌及动作脚本文件均不上传。</li>
+  <li><strong>有限使用声明</strong>：ActDock 对从 Google API 获取的信息的使用与传输严格遵守《Google API 服务用户数据政策》（含 Limited Use 有限使用要求）。</li>
+  <li><strong>本地加密与可控删除</strong>：OAuth 令牌使用 Windows DPAPI 加密存于本机 <code>%LOCALAPPDATA%\ActDock\token.bin</code>；您可随时在软件内退出登录，或在 <a href="https://myaccount.google.com/permissions">Google 账号权限管理页</a> 撤销授权。</li>
+  <li><strong>联系邮箱</strong>：<a href="mailto:dkyab@qq.com">dkyab@qq.com</a></li>
+</ul>
+</body>
+</html>
